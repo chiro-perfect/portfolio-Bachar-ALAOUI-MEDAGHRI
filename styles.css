@@ -240,6 +240,16 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .smartstorage-terminal { margin: 0 13px 13px; padding: 8px 9px; border: 1px solid var(--line); border-radius: 4px; color: #94a4b8; font: 8px var(--mono); }
 .smartstorage-terminal b { color: var(--mint); }
 .smartstorage-caret { margin-left: 4px; color: var(--mint); animation: blink 1s steps(2,end) infinite; }
+.visual-pokebot { background: radial-gradient(ellipse at 50% 45%, rgba(101, 226, 189, .12), transparent 48%), linear-gradient(145deg, #151d2b, #101621); }
+.pokebot-console { width: min(320px, 84%); padding: 15px 17px; border: 1px solid rgba(101, 226, 189, .2); border-radius: 7px; background: rgba(10, 17, 26, .9); box-shadow: 0 12px 32px rgba(0,0,0,.26); }
+.pokebot-console-top { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 9px; border-bottom: 1px solid var(--line); color: #78889d; font: 7px var(--mono); letter-spacing: .06em; }
+.pokebot-console-top span:last-child { color: var(--mint); }
+.pokebot-brand { padding: 14px 0 11px; color: #f0bf74; font: 750 27px/1 var(--mono); letter-spacing: -.08em; text-shadow: 0 0 20px rgba(240,191,116,.18); }
+.pokebot-brand > span { color: #e5edf7; }
+.pokebot-brand small { display: block; margin-top: 6px; color: #8998ad; font: 7px var(--mono); letter-spacing: .12em; }
+.pokebot-commands { display: flex; flex-wrap: wrap; gap: 6px; }
+.pokebot-commands code { padding: 4px 6px; border: 1px solid rgba(102, 217, 238, .16); border-radius: 3px; color: #9bd9e5; font: 7px var(--mono); }
+.project-security-note { margin: 9px 0 0; color: #d7ad72; font-size: 9px; line-height: 1.5; }
 .visual-pokemon { background: radial-gradient(ellipse at 52% 56%, rgba(244, 173, 77, .12), transparent 45%), linear-gradient(145deg, #1d1b25, #121925); }
 .pokemon-terminal { display: grid; justify-items: center; gap: 8px; padding: 22px 30px; border: 1px solid rgba(240,191,116,.2); border-radius: 7px; background: rgba(14,19,29,.7); box-shadow: 0 12px 32px rgba(0,0,0,.25); }
 .pokemon-prompt { color: #91a1b5; font: 8px var(--mono); letter-spacing: .12em; }

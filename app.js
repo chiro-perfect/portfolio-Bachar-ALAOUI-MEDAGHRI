@@ -57,6 +57,13 @@ const projectDetails = {
     approach: "Application de bureau Windows avec tableau de bord des disques, tri de fichiers avec aperçu et annulation, et recherche des doublons dans un dossier choisi. Son assistant local fonctionne hors ligne avec des commandes intégrées, sans modèle d’IA générative.",
     tags: ["Python", "CustomTkinter", "PyInstaller", "Windows"]
   },
+  pokebot: {
+    type: "Bot Discord · Collection & mini-jeux",
+    title: "PokéBot — L’Aventure Pokémon Ultime",
+    problem: "Faire vivre des parties Pokémon entre amis grâce à la collection de cartes, aux combats et aux mini-jeux sur Discord.",
+    approach: "Le bot propose les commandes /carte et /deck pour la collection, /deckduel pour les combats stratégiques avec énergie et vol de carte, /evolve pour le défi P.F.C. et /devine pour les mini-jeux de flou et de génération romaine.",
+    tags: ["Discord", "Pokédollars", "Deck", "Combats", "Mini-jeux"]
+  },
   pokemonApi: {
     type: "Backend · API Pokémon",
     title: "Pokémon Battle API",
@@ -79,6 +86,8 @@ const projectFiles = {
   "revision": "streamflix",
   "smartstorage": "smartstorage",
   "smartstorage-pro": "smartstorage",
+  "pokebot": "pokebot",
+  "poke-bot": "pokebot",
   "pokemon": "pokemonApi",
   "pokemon-api": "pokemonApi",
   "back-end-pokemon": "pokemonApi"
@@ -174,7 +183,7 @@ async function runTerminalCommand(rawCommand) {
     ["help", "whoami", "neofetch", "ls -la projects/", "cat project_<nom>.md", "certs", "stage", "contact --whatsapp", "contact --mail", "clear"].forEach((item) => {
       addTerminalLine("terminal-result", `  ${item}`);
     });
-    addTerminalLine("terminal-result terminal-dim", "Projets : velyvelo, infrastructure, bots, areej, metavision, storage, streamflix, smartstorage, pokemon-api.");
+    addTerminalLine("terminal-result terminal-dim", "Projets : velyvelo, infrastructure, bots, areej, metavision, storage, streamflix, smartstorage, pokebot, pokemon-api.");
     return;
   }
   if (normalized === "whoami") {
