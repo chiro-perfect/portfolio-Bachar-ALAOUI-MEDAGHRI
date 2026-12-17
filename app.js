@@ -70,6 +70,13 @@ const projectDetails = {
     problem: "Structurer les données de dresseurs et de Pokémon ainsi que les opérations de combat dans un backend.",
     approach: "API Node.js/TypeScript avec Express et PostgreSQL, structurée autour des données de dresseurs, des Pokémon et des combats.",
     tags: ["TypeScript", "Express", "PostgreSQL", "API REST"]
+  },
+  mindcolor: {
+    type: "Jeu web · Mémoire visuelle",
+    title: "Mind Color",
+    problem: "Mettre à l’épreuve la mémoire visuelle en observant puis en reproduisant une séquence de cases colorées.",
+    approach: "Jeu de navigateur en TypeScript avec Vite, HTML et CSS. Une grille interactive de 16 cases affiche une séquence à mémoriser ; chaque manche réussie ajoute un point, et une erreur termine la partie.",
+    tags: ["TypeScript", "Vite", "HTML", "CSS"]
   }
 };
 
@@ -90,7 +97,11 @@ const projectFiles = {
   "poke-bot": "pokebot",
   "pokemon": "pokemonApi",
   "pokemon-api": "pokemonApi",
-  "back-end-pokemon": "pokemonApi"
+  "back-end-pokemon": "pokemonApi",
+  "mindcolor": "mindcolor",
+  "mind-color": "mindcolor",
+  "mind-colour": "mindcolor",
+  "mindcolorr": "mindcolor"
 };
 const terminalCommands = [
   "help", "whoami", "neofetch", "ls -la projects/", "ls projects/",
@@ -183,7 +194,7 @@ async function runTerminalCommand(rawCommand) {
     ["help", "whoami", "neofetch", "ls -la projects/", "cat project_<nom>.md", "certs", "stage", "contact --whatsapp", "contact --mail", "clear"].forEach((item) => {
       addTerminalLine("terminal-result", `  ${item}`);
     });
-    addTerminalLine("terminal-result terminal-dim", "Projets : velyvelo, infrastructure, bots, areej, metavision, storage, streamflix, smartstorage, pokebot, pokemon-api.");
+    addTerminalLine("terminal-result terminal-dim", "Projets : velyvelo, infrastructure, bots, areej, metavision, storage, streamflix, smartstorage, pokebot, pokemon-api, mindcolor.");
     return;
   }
   if (normalized === "whoami") {

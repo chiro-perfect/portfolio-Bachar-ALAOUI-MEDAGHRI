@@ -123,6 +123,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 @keyframes signal-sweep { to { background-position: -220% 0; } }
 @keyframes float-chip { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @keyframes status-pulse { 0%, 100% { box-shadow: 0 0 5px rgba(101,226,189,.35); } 50% { box-shadow: 0 0 14px rgba(101,226,189,.85); } }
+@keyframes mindcolor-flash { 0%, 12%, 100% { border-color: rgba(102, 217, 238, .12); background: #172332; box-shadow: none; } 3%, 8% { border-color: rgba(102, 217, 238, .7); background: rgba(102, 217, 238, .55); box-shadow: 0 0 16px rgba(102, 217, 238, .35); } }
 @keyframes rise-in { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes glow-pulse { 0%, 100% { opacity: .52; transform: scale(.92); } 50% { opacity: .95; transform: scale(1.08); } }
 @keyframes orbit-one { to { transform: rotate(335deg) scaleY(.42); } }
@@ -271,6 +272,17 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .pokebot-commands code { padding: 4px 6px; border: 1px solid rgba(102, 217, 238, .16); border-radius: 3px; color: #9bd9e5; font: 7px var(--mono); }
 .project-security-note { margin: 9px 0 0; color: #d7ad72; font-size: 9px; line-height: 1.5; }
 .visual-pokemon { background: radial-gradient(ellipse at 52% 56%, rgba(244, 173, 77, .12), transparent 45%), linear-gradient(145deg, #1d1b25, #121925); }
+.visual-mindcolor { background: radial-gradient(ellipse at 50% 50%, rgba(57, 178, 200, .15), transparent 52%), linear-gradient(145deg, #101c29, #141827); }
+.mindcolor-panel { width: min(275px, 85%); padding: 14px; border: 1px solid rgba(102, 217, 238, .2); border-radius: 7px; background: rgba(10, 17, 26, .88); box-shadow: 0 14px 34px rgba(0,0,0,.26); }
+.mindcolor-top, .mindcolor-footer { display: flex; justify-content: space-between; color: #8594a8; font: 7px var(--mono); letter-spacing: .08em; }
+.mindcolor-top { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.mindcolor-top strong { color: var(--mint); font-weight: 500; }
+.mindcolor-grid { display: grid; width: max-content; grid-template-columns: repeat(4, 25px); gap: 5px; margin: 13px auto; }
+.mindcolor-grid i { width: 25px; height: 25px; border: 1px solid rgba(102, 217, 238, .12); border-radius: 4px; background: #172332; }
+.mindcolor-grid i:nth-child(6), .mindcolor-grid i:nth-child(11), .mindcolor-grid i:nth-child(14) { border-color: rgba(102, 217, 238, .48); background: rgba(102, 217, 238, .22); box-shadow: 0 0 12px rgba(102, 217, 238, .15); animation: mindcolor-flash 3.2s ease-in-out infinite; }
+.mindcolor-grid i:nth-child(11) { animation-delay: .8s; }
+.mindcolor-grid i:nth-child(14) { animation-delay: 1.6s; }
+.mindcolor-footer { color: #68cbd7; }
 .pokemon-terminal { display: grid; justify-items: center; gap: 8px; padding: 22px 30px; border: 1px solid rgba(240,191,116,.2); border-radius: 7px; background: rgba(14,19,29,.7); box-shadow: 0 12px 32px rgba(0,0,0,.25); }
 .pokemon-prompt { color: #91a1b5; font: 8px var(--mono); letter-spacing: .12em; }
 .pokemon-terminal strong { color: #f4cf85; font-size: 29px; font-weight: 760; letter-spacing: -.08em; text-shadow: 0 0 20px rgba(244,173,77,.18); }
