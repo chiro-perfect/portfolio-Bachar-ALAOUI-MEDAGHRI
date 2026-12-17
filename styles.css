@@ -156,9 +156,12 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .cv-preview-copy h3 { margin: 0 0 8px; font-size: 20px; font-weight: 620; }
 .cv-preview-copy > p:not(.eyebrow) { max-width: 290px; margin: 0 0 17px; color: #8e9db0; font-size: 11px; line-height: 1.7; }
 .cv-preview-visual { position: relative; min-height: 205px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 5px; background: #dce1e8; }
-.cv-preview-visual::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 13, 22, .45), rgba(9, 13, 22, .12)); content: ""; pointer-events: none; }
-.cv-preview-visual iframe { position: absolute; inset: -28px; width: calc(100% + 56px); height: calc(100% + 56px); border: 0; filter: blur(5px); opacity: .68; pointer-events: none; transform: scale(1.02); }
-.cv-preview-stamp { position: absolute; top: 13px; left: 13px; z-index: 1; padding: 6px 8px; border: 1px solid rgba(101, 226, 189, .32); border-radius: 3px; background: rgba(9, 13, 22, .78); color: var(--mint); font: 8px var(--mono); letter-spacing: .06em; }
+.cv-preview-visual::after { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(9, 13, 22, .42), rgba(9, 13, 22, .16)); content: ""; pointer-events: none; }
+.cv-preview-image { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); object-fit: cover; filter: blur(5px); opacity: .78; transform: scale(1.02); }
+.cv-preview-open { position: absolute; top: 50%; left: 50%; z-index: 2; display: inline-flex; min-height: 42px; align-items: center; gap: 8px; padding: 0 16px; transform: translate(-50%, calc(-50% + 7px)); border: 1px solid rgba(101, 226, 189, .42); border-radius: 5px; background: rgba(9, 19, 27, .92); box-shadow: 0 8px 26px rgba(0, 0, 0, .35); color: var(--mint); font-size: 11px; font-weight: 650; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease, background .2s ease; white-space: nowrap; }
+.cv-preview-visual:hover .cv-preview-open, .cv-preview-visual:focus-within .cv-preview-open { transform: translate(-50%, -50%); opacity: 1; pointer-events: auto; }
+.cv-preview-open:hover { border-color: var(--mint); background: #10251f; }
+@media (hover: none) { .cv-preview-open { transform: translate(-50%, -50%); opacity: 1; pointer-events: auto; } }
 
 .projects-section { border-top: 1px solid var(--line); }
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 24px; }
