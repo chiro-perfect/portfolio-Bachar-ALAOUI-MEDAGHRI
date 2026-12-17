@@ -77,7 +77,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .hero-name-line { text-shadow: 0 0 12px rgba(102, 217, 238, .18); }
 .hero-name-line:first-child { animation: type-name 7.8s steps(13, end) infinite, name-glow 3.6s ease-in-out infinite; }
 .hero-name-line:nth-child(2) { animation: type-surname 7.8s steps(8, end) infinite, name-glow 3.6s ease-in-out .45s infinite; }
-.hero-name-cursor { display: inline-block; width: .5em; height: .88em; margin-left: .1em; background: var(--mint); animation: blink 1s steps(2, end) infinite; vertical-align: -.08em; }
+.hero-name-cursor { display: inline-block; width: .5em; height: .88em; margin-left: .1em; background: var(--mint); box-shadow: 0 0 14px rgba(101, 226, 189, .55); animation: blink .7s steps(2, end) infinite; vertical-align: -.08em; }
 .hero h1 { margin: 0; font-size: clamp(49px, 6.3vw, 82px); font-weight: 680; letter-spacing: -.077em; line-height: .99; }
 .hero h1 > span, .section-heading h2 > span, .diagnostic-copy h2 > span { color: #728198; }
 .hero-lede { max-width: 555px; margin: 25px 0 27px; color: #a4b1c3; font-size: 17px; line-height: 1.78; }
@@ -90,7 +90,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .art-glow { position: absolute; width: 280px; height: 280px; border-radius: 50%; background: rgba(69, 171, 183, .12); filter: blur(85px); animation: glow-pulse 5s ease-in-out infinite; }
 .orbit { position: absolute; width: 390px; height: 390px; border: 1px solid rgba(102, 217, 238, .09); border-radius: 50%; transform: rotate(-25deg) scaleY(.42); animation: orbit-one 32s linear infinite; }
 .orbit-two { width: 330px; height: 330px; border-color: rgba(101, 226, 189, .1); transform: rotate(45deg) scaleY(.56); animation: orbit-two 25s linear infinite; }
-.profile-card { position: relative; z-index: 1; width: min(390px, 91%); overflow: hidden; border: 1px solid rgba(171, 191, 215, .2); border-radius: 9px; background: linear-gradient(145deg, rgba(20, 31, 47, .98), rgba(11, 18, 30, .98)); box-shadow: 0 30px 90px rgba(0, 0, 0, .35); transform: rotate(1deg); animation: card-float 6.5s ease-in-out infinite; }
+.profile-card { position: relative; z-index: 1; width: min(390px, 91%); overflow: hidden; border: 1px solid rgba(171, 191, 215, .2); border-radius: 9px; background: linear-gradient(145deg, rgba(20, 31, 47, .98), rgba(11, 18, 30, .98)); box-shadow: 0 30px 90px rgba(0, 0, 0, .35); transform: rotate(1deg); animation: card-float 5s ease-in-out infinite, card-cloud 5s ease-in-out infinite; }
 .profile-card-top, .profile-card-footer { display: flex; align-items: center; justify-content: space-between; padding: 11px 15px; color: #718198; font: 10px var(--mono); }
 .profile-card-top { border-bottom: 1px solid var(--line); }
 .terminal-dots { display: flex; gap: 5px; }
@@ -128,7 +128,8 @@ h1, h2, h3, h4, p { margin-top: 0; }
 @keyframes glow-pulse { 0%, 100% { opacity: .52; transform: scale(.92); } 50% { opacity: .95; transform: scale(1.08); } }
 @keyframes orbit-one { to { transform: rotate(335deg) scaleY(.42); } }
 @keyframes orbit-two { to { transform: rotate(405deg) scaleY(.56); } }
-@keyframes card-float { 0%, 100% { transform: translateY(0) rotate(1deg); } 50% { transform: translateY(-8px) rotate(0deg); } }
+@keyframes card-float { 0%, 100% { transform: translateY(0) rotate(1deg); } 50% { transform: translateY(-13px) rotate(.5deg); } }
+@keyframes card-cloud { 0%, 100% { box-shadow: 0 30px 78px rgba(0, 0, 0, .34), 0 0 22px rgba(102, 217, 238, .04); } 50% { box-shadow: 0 40px 58px rgba(0, 0, 0, .42), 0 0 38px rgba(101, 226, 189, .12); } }
 
 .availability-bar { border-block: 1px solid rgba(101, 226, 189, .12); background: linear-gradient(90deg, rgba(101, 226, 189, .06), rgba(102, 217, 238, .035)); }
 .availability-inner { display: flex; width: min(var(--max-width), calc(100% - 64px)); min-height: 78px; align-items: center; gap: 17px; margin-inline: auto; }
