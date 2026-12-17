@@ -1,0 +1,426 @@
+"use strict";
+
+const projectDetails = {
+  velyvelo: {
+    type: "Full-stack · Produit métier",
+    title: "Gestion de stock Velyvelo",
+    problem: "Des erreurs de saisie ralentissaient le suivi des stocks et compliquaient le travail des équipes.",
+    approach: "Une application de gestion de stock reliée à une API REST et à MySQL. Le projet a réduit de 40 % les erreurs de saisie ; Docker a servi à conteneuriser l’application.",
+    tags: ["React", "Node.js", "API REST", "MySQL", "Prisma", "Docker"]
+  },
+  infrastructure: {
+    type: "Cas d’expérience · Systèmes & réseaux",
+    title: "Infrastructure multi-sites — ICF Habitat",
+    problem: "Contribuer à l’administration réseau et sécurité d’une infrastructure couvrant plusieurs sites et à la préparation des équipes face aux cyberattaques.",
+    approach: "Appui sur les flux et zones IP de plus de cinq sites, participation au déménagement d’un data center, rédaction de procédures de réponse aux cyberattaques, support N1/N2 et maintenance préventive de sondes PVX.",
+    tags: ["Réseaux", "Zones IP", "Réponse aux incidents", "Support N1/N2", "ICF Habitat"]
+  },
+  bots: {
+    type: "Automatisation · Bots",
+    title: "Bots & outils du quotidien",
+    problem: "Automatiser des interactions courantes, de l’assistance sur Discord au calcul de tarifs de transport à Casablanca.",
+    approach: "Des bots Discord en Python avec commandes, voix et intégration IA ; un calculateur de tarifs WhatsApp réalisé en Node.js avec Baileys ; un outil desktop pour analyser le stockage et repérer les doublons ou fichiers inactifs.",
+    tags: ["Python", "Discord", "Node.js", "Baileys", "CustomTkinter"]
+  },
+  areej: {
+    type: "E-commerce · Bilingue",
+    title: "Areej Al Musk",
+    problem: "Présenter une offre e-commerce dans deux langues et faciliter le passage de la découverte à la commande.",
+    approach: "Une vitrine bilingue français/arabe avec commande directe par WhatsApp. Le parcours permet de prendre contact sans panier de paiement intégré.",
+    tags: ["Site vitrine", "Français", "Arabe", "WhatsApp"]
+  },
+  metavision: {
+    type: "Application web · Sport",
+    title: "META-VISION",
+    problem: "Rendre une expérience de simulation et de prédiction sportive accessible depuis une interface web.",
+    approach: "Une application web centrée sur la simulation et la prédiction de résultats sportifs. Les détails d’implémentation et la stack ne sont pas précisés dans les informations fournies.",
+    tags: ["Application web", "Simulation sportive", "Prédiction"]
+  },
+  storage: {
+    type: "Desktop · Maintenance",
+    title: "Storage audit",
+    problem: "Repérer les fichiers qui occupent inutilement de l’espace ou ne sont plus utilisés.",
+    approach: "Un utilitaire desktop Python avec CustomTkinter pour analyser le stockage et aider à identifier les doublons et fichiers inactifs.",
+    tags: ["Python", "CustomTkinter", "Analyse de fichiers"]
+  },
+  streamflix: {
+    type: "Interface · Média & apprentissage",
+    title: "StreamFlix & révision interactive",
+    problem: "Explorer un catalogue de films et rendre des révisions plus interactives.",
+    approach: "Une interface de streaming connectée à l’API TMDB, accompagnée d’une application de révision créée avec Python, Tkinter et Turtle.",
+    tags: ["API TMDB", "Python", "Tkinter", "Turtle"]
+  }
+};
+
+const projectFiles = {
+  "velyvelo": "velyvelo",
+  "stock": "velyvelo",
+  "infrastructure": "infrastructure",
+  "bots": "bots",
+  "areej": "areej",
+  "metavision": "metavision",
+  "meta-vision": "metavision",
+  "storage": "storage",
+  "streamflix": "streamflix",
+  "revision": "streamflix"
+};
+const terminalCommands = [
+  "help", "whoami", "neofetch", "ls -la projects/", "ls projects/",
+  "certs", "stage", "contact --whatsapp", "contact --mail",
+  "contact --copy-email", "contact --copy-phone", "clear"
+];
+const terminalDialog = document.querySelector("#terminal-dialog");
+const terminalForm = document.querySelector("#terminal-form");
+const terminalInput = document.querySelector("#terminal-input");
+const terminalOutput = document.querySelector("#terminal-output");
+const contactEmail = "bachar.alaoui03@gmail.com";
+const contactPhone = "+212 7 80 88 70 20";
+const whatsappUrl = "https://wa.me/212780887020";
+let commandHistory = [];
+let historyIndex = 0;
+let tabCompletionPrefix = "";
+let lastTerminalTrigger = null;
+let copyFeedbackTimer;
+
+function addTerminalLine(className, text) {
+  const line = document.createElement("p");
+  line.className = `terminal-line ${className}`;
+  line.textContent = text;
+  terminalOutput.append(line);
+  terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  return line;
+}
+
+function addTerminalLink(label, href) {
+  const line = document.createElement("p");
+  line.className = "terminal-line terminal-result";
+  const link = document.createElement("a");
+  link.textContent = label;
+  link.href = href;
+  if (href.startsWith("https://")) {
+    link.target = "_blank";
+    link.rel = "noreferrer";
+  }
+  line.append(link);
+  terminalOutput.append(line);
+  terminalOutput.scrollTop = terminalOutput.scrollHeight;
+}
+
+function printProjectListing() {
+  addTerminalLine("terminal-result", "total 7");
+  Object.entries(projectDetails).forEach(([key, project], index) => {
+    const filename = key === "velyvelo" ? "project_velyvelo.md"
+      : key === "infrastructure" ? "project_infrastructure.md"
+      : key === "bots" ? "project_bots.md"
+        : key === "areej" ? "project_areej.md"
+          : key === "metavision" ? "project_metavision.md"
+            : key === "storage" ? "project_storage.md" : "project_streamflix.md";
+    addTerminalLine("terminal-result", `-rw-r--r-- 1 bachar portfolio ${String(2 + index).padStart(2, "0")} ${filename}  # ${project.title}`);
+  });
+}
+
+function printCertifications() {
+  addTerminalLine("terminal-result", "CERTIFICATIONS");
+  addTerminalLine("terminal-result", "• Networking Basics — Cisco Networking Academy, décembre 2026");
+  addTerminalLine("terminal-result", "• Introduction to Cybersecurity — Cisco Networking Academy, mai 2026");
+  addTerminalLine("terminal-result", "• SecNumacadémie (ANSSI) — validé le 22/12/2025");
+  addTerminalLine("terminal-result", "  Panorama SSI 94 % | Authentification 84 % | Sécurité internet 90 % | Poste de travail 84 %");
+}
+
+async function copyText(value) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+  const temporaryInput = document.createElement("textarea");
+  temporaryInput.value = value;
+  temporaryInput.setAttribute("readonly", "");
+  temporaryInput.style.position = "fixed";
+  temporaryInput.style.opacity = "0";
+  document.body.append(temporaryInput);
+  temporaryInput.select();
+  const copied = document.execCommand("copy");
+  temporaryInput.remove();
+  if (!copied) throw new Error("La copie n’est pas prise en charge par ce navigateur.");
+}
+
+async function runTerminalCommand(rawCommand) {
+  const command = rawCommand.trim().replace(/\s+/g, " ");
+  if (!command) return;
+  addTerminalLine("terminal-command-line", `bachar@mundiapolis-sec:~# ${command}`);
+  const normalized = command.toLowerCase();
+
+  if (normalized === "clear") {
+    terminalOutput.replaceChildren();
+    return;
+  }
+  if (normalized === "help") {
+    addTerminalLine("terminal-result", "Commandes disponibles :");
+    ["help", "whoami", "neofetch", "ls -la projects/", "cat project_<nom>.md", "certs", "stage", "contact --whatsapp", "contact --mail", "clear"].forEach((item) => {
+      addTerminalLine("terminal-result", `  ${item}`);
+    });
+    addTerminalLine("terminal-result terminal-dim", "Noms de projets : velyvelo, bots, areej, metavision, storage, streamflix.");
+    return;
+  }
+  if (normalized === "whoami") {
+    addTerminalLine("terminal-result", "Bachar ALAOUI MEDAGHRI — étudiant ingénieur en génie informatique à l’Université Mundiapolis, Casablanca.");
+    addTerminalLine("terminal-result", "Intérêts : cybersécurité, systèmes, réseaux et développement web full-stack.");
+    return;
+  }
+  if (normalized === "neofetch") {
+    addTerminalLine("terminal-result", "bachar@mundiapolis-sec");
+    addTerminalLine("terminal-result", "---------------------");
+    addTerminalLine("terminal-result", "OS       Fedora Linux · environnement de travail");
+    addTerminalLine("terminal-result", "Hôte     Université Mundiapolis · Casablanca");
+    addTerminalLine("terminal-result", "Études   Cycle ingénieur en génie informatique · 1re année");
+    addTerminalLine("terminal-result", "Focus    Cybersécurité, systèmes/réseaux, web full-stack");
+    addTerminalLine("terminal-result", "Stack    React · Node.js · Python · Docker · MySQL");
+    return;
+  }
+  if (normalized === "ls -la projects/" || normalized === "ls projects/") {
+    printProjectListing();
+    return;
+  }
+  if (normalized.startsWith("cat ")) {
+    const filename = normalized.slice(4).replace(/^\.\/?/, "");
+    const match = filename.match(/^project_([a-z0-9-]+)\.md$/);
+    const key = match && projectFiles[match[1]];
+    if (!key) {
+      addTerminalLine("terminal-result terminal-dim", "Fichier de projet introuvable. Essayez : cat project_velyvelo.md");
+      return;
+    }
+    const project = projectDetails[key];
+    addTerminalLine("terminal-result", `# ${project.title}`);
+    addTerminalLine("terminal-result", `Catégorie : ${project.type}`);
+    addTerminalLine("terminal-result", `Problème : ${project.problem}`);
+    addTerminalLine("terminal-result", `Approche : ${project.approach}`);
+    addTerminalLine("terminal-result", `Stack : ${project.tags.join(" · ")}`);
+    return;
+  }
+  if (normalized === "certs") {
+    printCertifications();
+    return;
+  }
+  if (normalized === "stage") {
+    addTerminalLine("terminal-result", "Recherche : stage d’observation de 6 semaines minimum.");
+    addTerminalLine("terminal-result", "Disponibilité : à partir de mi-juin / juillet 2027 · Casablanca.");
+    addTerminalLine("terminal-result", "Domaines : cybersécurité, systèmes/réseaux ou développement full-stack.");
+    return;
+  }
+  if (normalized === "contact --whatsapp") {
+    addTerminalLine("terminal-result", `WhatsApp : ${contactPhone}`);
+    addTerminalLink("Ouvrir la conversation WhatsApp ↗", whatsappUrl);
+    try {
+      await copyText(contactPhone);
+      addTerminalLine("terminal-result terminal-dim", "Numéro copié dans le presse-papiers.");
+    } catch {
+      addTerminalLine("terminal-result terminal-dim", "Copie automatique indisponible ; le numéro est affiché ci-dessus.");
+    }
+    return;
+  }
+  if (normalized === "contact --mail") {
+    addTerminalLine("terminal-result", `E-mail : ${contactEmail}`);
+    addTerminalLink("Composer un e-mail ↗", `mailto:${contactEmail}`);
+    try {
+      await copyText(contactEmail);
+      addTerminalLine("terminal-result terminal-dim", "Adresse copiée dans le presse-papiers.");
+    } catch {
+      addTerminalLine("terminal-result terminal-dim", "Copie automatique indisponible ; l’adresse est affichée ci-dessus.");
+    }
+    return;
+  }
+  if (normalized === "contact --copy-email" || normalized === "contact --copy-phone") {
+    const value = normalized.endsWith("email") ? contactEmail : contactPhone;
+    try {
+      await copyText(value);
+      addTerminalLine("terminal-result", `${value} — copié.`);
+    } catch {
+      addTerminalLine("terminal-result terminal-dim", `Copie indisponible. ${value}`);
+    }
+    return;
+  }
+  addTerminalLine("terminal-result terminal-dim", `Commande inconnue : ${command}. Tapez help pour afficher l’aide.`);
+}
+
+function openTerminal(trigger) {
+  lastTerminalTrigger = trigger;
+  document.querySelectorAll(".mode-button").forEach((button) => {
+    const active = button.dataset.view === "terminal";
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  if (!terminalDialog.open) terminalDialog.showModal();
+  terminalInput.focus();
+}
+
+document.querySelectorAll(".terminal-trigger").forEach((button) => {
+  button.addEventListener("click", () => openTerminal(button));
+});
+document.querySelector(".terminal-close").addEventListener("click", () => terminalDialog.close());
+terminalDialog.addEventListener("close", () => {
+  document.querySelectorAll(".mode-button").forEach((button) => {
+    const active = button.dataset.view === "visual";
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  if (lastTerminalTrigger instanceof HTMLElement) lastTerminalTrigger.focus();
+});
+document.querySelector('[data-view="visual"]').addEventListener("click", () => {
+  if (terminalDialog.open) terminalDialog.close();
+});
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    openTerminal(document.querySelector(".terminal-trigger"));
+  }
+});
+
+terminalForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const command = terminalInput.value;
+  terminalInput.value = "";
+  tabCompletionPrefix = "";
+  if (command.trim()) {
+    commandHistory.push(command.trim());
+    historyIndex = commandHistory.length;
+  }
+  await runTerminalCommand(command);
+  terminalInput.focus();
+});
+terminalInput.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowUp") {
+    event.preventDefault();
+    if (historyIndex > 0) historyIndex -= 1;
+    terminalInput.value = commandHistory[historyIndex] || "";
+    terminalInput.setSelectionRange(terminalInput.value.length, terminalInput.value.length);
+  } else if (event.key === "ArrowDown") {
+    event.preventDefault();
+    if (historyIndex < commandHistory.length) historyIndex += 1;
+    terminalInput.value = commandHistory[historyIndex] || "";
+    terminalInput.setSelectionRange(terminalInput.value.length, terminalInput.value.length);
+  } else if (event.key === "Tab") {
+    event.preventDefault();
+    const value = terminalInput.value.trim();
+    const candidates = value.startsWith("cat ")
+      ? Object.keys(projectFiles).map((name) => `cat project_${name}.md`).filter((item) => item.startsWith(value))
+      : terminalCommands.filter((item) => item.startsWith(value));
+    if (!value) {
+      terminalInput.value = "help";
+    } else if (candidates.length === 1) {
+      terminalInput.value = candidates[0];
+    } else if (candidates.length > 1) {
+      if (tabCompletionPrefix === value) {
+        addTerminalLine("terminal-result terminal-dim", candidates.join("   "));
+        tabCompletionPrefix = "";
+      } else {
+        const commonPrefix = candidates.reduce((prefix, candidate) => {
+          let index = 0;
+          while (index < prefix.length && index < candidate.length && prefix[index] === candidate[index]) index += 1;
+          return prefix.slice(0, index);
+        });
+        if (commonPrefix.length > value.length) terminalInput.value = commonPrefix;
+        tabCompletionPrefix = value;
+      }
+    }
+  } else if (event.key !== "Shift") {
+    tabCompletionPrefix = "";
+  }
+});
+
+const projectDialog = document.querySelector("#project-dialog");
+document.querySelectorAll("[data-project]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const project = projectDetails[button.dataset.project];
+    if (!project) return;
+    document.querySelector("#project-dialog-type").textContent = project.type;
+    document.querySelector("#project-dialog-title").textContent = project.title;
+    document.querySelector(".project-dialog-problem").textContent = project.problem;
+    document.querySelector(".project-dialog-approach").textContent = project.approach;
+    const tagContainer = document.querySelector(".project-dialog-tags");
+    tagContainer.replaceChildren(...project.tags.map((tag) => {
+      const element = document.createElement("span");
+      element.textContent = tag;
+      return element;
+    }));
+    projectDialog.showModal();
+  });
+});
+document.querySelector(".project-close").addEventListener("click", () => projectDialog.close());
+
+document.querySelectorAll(".filter-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    const selectedFilter = button.dataset.filter;
+    document.querySelectorAll(".filter-button").forEach((filterButton) => {
+      const selected = filterButton === button;
+      filterButton.classList.toggle("is-active", selected);
+      filterButton.setAttribute("aria-pressed", String(selected));
+    });
+    document.querySelectorAll(".project-card").forEach((card) => {
+      card.hidden = selectedFilter !== "all" && card.dataset.category !== selectedFilter;
+    });
+  });
+});
+
+const checklist = document.querySelector("#security-checklist");
+const checklistResult = document.querySelector("#checklist-result");
+const checklistMeter = document.querySelector("#checklist-meter");
+checklist.addEventListener("change", () => {
+  const checkedCount = checklist.querySelectorAll('input[name="habit"]:checked').length;
+  const result = checkedCount === 0 ? "Cochez vos habitudes pour commencer."
+    : checkedCount === 4 ? "Les quatre habitudes sont en place — gardez-les à jour."
+      : `${4 - checkedCount} réflexe${checkedCount === 3 ? "" : "s"} à renforcer. De petits progrès comptent.`;
+  checklistResult.replaceChildren();
+  const score = document.createElement("span");
+  score.textContent = `${checkedCount} / 4`;
+  const message = document.createElement("span");
+  message.textContent = result;
+  checklistResult.append(score, message);
+  checklistMeter.style.width = `${checkedCount * 25}%`;
+});
+
+const copyFeedback = document.querySelector("#copy-feedback");
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    try {
+      await copyText(button.dataset.copy);
+      copyFeedback.textContent = button.dataset.copy.includes("@") ? "E-mail copié ✓" : "Numéro copié ✓";
+    } catch {
+      copyFeedback.textContent = "Copie impossible — sélectionnez le texte dans la section contact.";
+    }
+    window.clearTimeout(copyFeedbackTimer);
+    copyFeedbackTimer = window.setTimeout(() => { copyFeedback.textContent = ""; }, 3000);
+  });
+});
+
+document.querySelector("#contact-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const data = new FormData(form);
+  const name = String(data.get("name")).trim();
+  const email = String(data.get("email")).trim();
+  const message = String(data.get("message")).trim();
+  const body = `Bonjour Bachar,\n\n${message}\n\n${name}\n${email}`;
+  if (data.get("channel") === "whatsapp") {
+    window.open(`${whatsappUrl}?text=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
+  } else {
+    const subject = `Prise de contact — ${name}`;
+    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+});
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mobileNav = document.querySelector("#mobile-nav");
+menuToggle.addEventListener("click", () => {
+  const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!expanded));
+  menuToggle.setAttribute("aria-label", expanded ? "Ouvrir le menu" : "Fermer le menu");
+  mobileNav.hidden = expanded;
+});
+mobileNav.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    mobileNav.hidden = true;
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+  });
+});

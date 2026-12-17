@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfolio de Bachar Alaoui Medaghri, étudiant ingénieur en génie informatique à Mundiapolis, orienté cybersécurité, systèmes, réseaux et développement full-stack."
+    />
+    <meta name="theme-color" content="#090d16" />
+    <title>Bachar Alaoui Medaghri — Ingénieur informatique</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <a class="brand" href="#accueil" aria-label="Bachar Alaoui Medaghri, accueil">
+        <span class="brand-mark" aria-hidden="true">B<span>.</span></span>
+        <span class="brand-name">Bachar <strong>AM</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#profil">Profil</a>
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#competences">Expertise</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="mode-switch" role="group" aria-label="Choisir la vue">
+          <button class="mode-button is-active" type="button" data-view="visual" aria-pressed="true">Visuel</button>
+          <button class="mode-button terminal-trigger" type="button" data-view="terminal" aria-pressed="false" aria-haspopup="dialog"><span class="prompt-symbol" aria-hidden="true">›_</span> Terminal <kbd>Ctrl K</kbd></button>
+        </div>
+        <a class="button button-small button-primary header-contact" href="mailto:bachar.alaoui03@gmail.com">Me contacter <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile" hidden>
+      <a href="#profil">Profil</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a>
+      <a href="#competences">Expertise</a><a href="#contact">Contact</a>
+      <a href="mailto:bachar.alaoui03@gmail.com">Me contacter ↗</a>
+    </nav>
+
+    <main id="contenu">
+      <section class="hero section-shell" id="accueil" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Casablanca, Maroc <span class="eyebrow-divider">/</span> Disponible en 2027</p>
+          <h1 id="hero-title">Je construis.<br />Je sécurise.<br /><span>Je comprends.</span></h1>
+          <p class="hero-lede">Bachar Alaoui Medaghri — étudiant ingénieur en génie informatique, à la croisée des systèmes, des réseaux et du développement full-stack.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projets">Explorer mes projets <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="https://wa.me/212780887020" target="_blank" rel="noreferrer">Discutons <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta">
+            <span><span class="meta-icon" aria-hidden="true">⌁</span> Cybersécurité &amp; réseaux</span>
+            <span><span class="meta-icon" aria-hidden="true">⌘</span> Full-stack web</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Carte de profil en style terminal">
+          <div class="art-glow"></div>
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="profile-card">
+            <div class="profile-card-top"><span class="terminal-dots"><i></i><i></i><i></i></span><span>bachar@portfolio ~</span><span class="card-lock" aria-label="Session locale">⌑</span></div>
+            <div class="profile-card-body">
+              <p class="code-muted">// profil.json</p>
+              <p><span class="code-key">"focus"</span>: <span class="code-value">"cybersecurity"</span>,</p>
+              <p><span class="code-key">"formation"</span>: <span class="code-value">"Mundiapolis"</span>,</p>
+              <p><span class="code-key">"stack"</span>: [<span class="code-value">"Linux"</span>, <span class="code-value">"React"</span>],</p>
+              <p><span class="code-key">"status"</span>: <span class="code-green">"en apprentissage"</span></p>
+              <div class="code-cursor" aria-hidden="true"></div>
+            </div>
+            <div class="profile-card-footer"><span><span class="status-dot"></span> systèmes opérationnels</span><span>v.2026</span></div>
+          </div>
+          <div class="floating-chip chip-top"><span class="chip-icon">⌬</span> Linux Fedora</div>
+          <div class="floating-chip chip-bottom"><span class="chip-icon chip-amber">↗</span> −40 % d’erreurs de saisie</div>
+          <div class="hero-index">01 <span>/</span> 06</div>
+        </div>
+        <a class="scroll-cue" href="#profil"><span></span> Défiler pour découvrir</a>
+      </section>
+
+      <section class="availability-bar" aria-label="Recherche de stage">
+        <div class="availability-inner">
+          <span class="availability-icon" aria-hidden="true">✳</span>
+          <p><strong>À la recherche d’un stage d’observation</strong><span>6 semaines minimum · à partir de mi-juin / juillet 2027 · Casablanca</span></p>
+          <a href="#contact">Parlons-en <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section-shell section-block intro-section" id="profil" aria-labelledby="profil-title">
+        <div class="section-heading">
+          <p class="eyebrow">01 / À propos</p>
+          <h2 id="profil-title">Un pied dans le code.<br /><span>L’autre dans l’infrastructure.</span></h2>
+        </div>
+        <div class="intro-content">
+          <p class="intro-text">Étudiant en première année du cycle ingénieur à l’Université Mundiapolis, je m’intéresse autant à ce qui fait tourner les systèmes qu’à ce qu’on peut bâtir dessus. Mon parcours mêle administration réseau, réponse aux incidents et développement d’applications web — avec une spécialisation en cybersécurité prévue en troisième année.</p>
+          <div class="stat-grid">
+            <div class="stat-card"><strong>−40<span>%</span></strong><span>d’erreurs de saisie<br />sur un outil de stock</span></div>
+            <div class="stat-card"><strong>+5</strong><span>sites couverts par<br />une infrastructure réseau</span></div>
+            <div class="stat-card"><strong>3</strong><span>langues : français,<br />anglais, arabe</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell section-block projects-section" id="projets" aria-labelledby="projects-title">
+        <div class="section-heading section-heading-row">
+          <div><p class="eyebrow">02 / Projets sélectionnés</p><h2 id="projects-title">Du concret,<br /><span>du fonctionnel.</span></h2></div>
+          <p class="section-note">Des outils pensés pour résoudre de vrais problèmes. Choisissez une catégorie pour explorer.</p>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filtrer les projets">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Tout <span>07</span></button>
+          <button class="filter-button" type="button" data-filter="network" aria-pressed="false">Cybersécurité &amp; réseaux</button>
+          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Full-stack &amp; web</button>
+          <button class="filter-button" type="button" data-filter="automation" aria-pressed="false">Automatisation &amp; bots</button>
+        </div>
+        <div class="project-grid">
+          <article class="project-card project-featured" data-category="web">
+            <div class="project-visual visual-inventory">
+              <div class="visual-window"><div class="visual-window-bar"><i></i><i></i><i></i><span>velyvelo / stock</span></div><div class="inventory-ui"><div class="inventory-sidebar"><b>V</b><i></i><i></i><i></i></div><div class="inventory-main"><span class="visual-label">INVENTAIRE · 2024</span><strong>Stock en temps réel</strong><div class="inventory-stats"><span>Suivi <b>Actif</b></span><span>Erreurs de saisie <b class="good-value">−40 %</b></span></div><div class="inventory-lines"><i></i><i></i><i></i></div></div></div></div>
+              <span class="visual-corner">01 — WEB APP</span>
+            </div>
+            <div class="project-body"><div class="project-title-line"><div><p class="project-type">Full-stack · Produit métier</p><h3>Gestion de stock Velyvelo</h3></div><button class="project-open" type="button" data-project="velyvelo" aria-label="Voir les détails de Gestion de stock Velyvelo">↗</button></div><p>Un outil de gestion de stock qui réduit de 40 % les erreurs de saisie, conçu pour simplifier le quotidien des équipes.</p><div class="tag-row"><span>React</span><span>Node.js</span><span>MySQL</span><span>Prisma</span><span>Docker</span></div></div>
+          </article>
+          <article class="project-card" data-category="network">
+            <div class="project-visual visual-network"><div class="network-map"><span class="network-node central-node">CORE</span><span class="network-node">SITE 01</span><span class="network-node">SITE 02</span><span class="network-node">SITE 05+</span><i class="network-link link-one"></i><i class="network-link link-two"></i><i class="network-link link-three"></i></div><span class="visual-caption">FLUX · ZONES IP · PROCÉDURES</span><span class="visual-corner">02 — CAS D’EXPÉRIENCE</span></div>
+            <div class="project-body"><div class="project-title-line"><div><p class="project-type">Cas d’expérience · Systèmes &amp; réseaux</p><h3>Infrastructure multi-sites</h3></div><button class="project-open" type="button" data-project="infrastructure" aria-label="Voir les détails de l’expérience infrastructure multi-sites">↗</button></div><p>Appui à l’administration des flux et zones IP de plus de cinq sites, et rédaction de procédures de réponse aux cyberattaques chez ICF Habitat.</p><div class="tag-row"><span>Réseaux</span><span>Zones IP</span><span>Réponse aux incidents</span><span>Support N1/N2</span></div></div>
+          </article>
+          <article class="project-card" data-category="automation">
+            <div class="project-visual visual-bots"><div class="bot-orb orb-a">⌘</div><div class="bot-orb orb-b">◎</div><div class="bot-orb orb-c">✳</div><div class="bot-connection"></div><span class="visual-caption">DES AUTOMATISMES UTILES</span><span class="visual-corner">03 — AUTOMATION</span></div>
+            <div class="project-body"><div class="project-title-line"><div><p class="project-type">Automatisation · Bots</p><h3>Bots &amp; outils du quotidien</h3></div><button class="project-open" type="button" data-project="bots" aria-label="Voir les détails de Bots et outils du quotidien">↗</button></div><p>Un ensemble d’outils : bots Discord enrichis par l’IA, calculateur de tarifs WhatsApp et utilitaire desktop de nettoyage.</p><div class="tag-row"><span>Python</span><span>Node.js</span><span>Baileys</span><span>CustomTkinter</span></div></div>
+          </article>
+          <article class="project-card" data-category="web">
+            <div class="project-visual visual-areej"><div class="areej-frame"><span>عريج المسك</span><span>AREEJ AL MUSK</span><i>Oriental perfumery</i><b>Découvrir la collection <span>↗</span></b></div><span class="visual-corner">04 — E-COMMERCE</span></div>
+            <div class="project-body"><div class="project-title-line"><div><p class="project-type">E-commerce · Bilingue</p><h3>Areej Al Musk</h3></div><button class="project-open" type="button" data-project="areej" aria-label="Voir les détails de Areej Al Musk">↗</button></div><p>Une vitrine e-commerce en français et en arabe, avec un parcours de commande directe via WhatsApp.</p><div class="tag-row"><span>Web</span><span>FR / AR</span><span>WhatsApp</span></div></div>
+          </article>
+          <article class="project-card" data-category="web">
+            <div class="project-visual visual-meta"><div class="meta-lines"><span>LE MATCH, AUTREMENT.</span><strong>META<span>VISION</span></strong><i>SIMULATION <b>·</b> ANALYSE <b>·</b> PRÉDICTION</i></div><span class="visual-corner">05 — SIMULATION</span></div>
+            <div class="project-body"><div class="project-title-line"><div><p class="project-type">Application web · Sport</p><h3>META-VISION</h3></div><button class="project-open" type="button" data-project="metavision" aria-label="Voir les détails de META-VISION">↗</button></div><p>Une plateforme web de simulation et de prédiction sportive, pensée autour de la lecture des données de match.</p><div class="tag-row"><span>Application web</span><span>Simulation</span><span>Sport</span></div></div>
+          </article>
+          <article class="project-card" data-category="automation">
+            <div class="project-visual visual-desktop"><div class="desktop-window"><div class="desktop-title">storage_audit.py <span>● ● ●</span></div><div class="storage-ring"><strong>⌕</strong><small>SCAN</small></div><div class="storage-caption"><i></i> Doublons &amp; fichiers inactifs</div></div><span class="visual-corner">06 — UTILITAIRE DESKTOP</span></div>
+            <div class="project-body"><div class="project-title-line"><div><p class="project-type">Desktop · Maintenance</p><h3>Storage audit</h3></div><button class="project-open" type="button" data-project="storage" aria-label="Voir les détails de Storage audit">↗</button></div><p>Un utilitaire Python qui analyse l’espace de stockage et aide à repérer les doublons et fichiers inactifs.</p><div class="tag-row"><span>Python</span><span>CustomTkinter</span><span>Fichiers</span></div></div>
+          </article>
+          <article class="project-card" data-category="web">
+            <div class="project-visual visual-stream"><div class="stream-poster"><span>NOW<br />STREAMING</span><b>SF</b></div><div class="stream-copy"><span>VOTRE PROCHAINE HISTOIRE</span><strong>À portée de clic.</strong><i>Découvrez. Explorez. Regardez.</i></div><span class="visual-corner">07 — API TMDB</span></div>
+            <div class="project-body"><div class="project-title-line"><div><p class="project-type">Interface · Média</p><h3>StreamFlix &amp; révision interactive</h3></div><button class="project-open" type="button" data-project="streamflix" aria-label="Voir les détails de StreamFlix et révision interactive">↗</button></div><p>Une interface de streaming connectée à TMDB, ainsi qu’une application ludique de révision en Python.</p><div class="tag-row"><span>API TMDB</span><span>Python</span><span>Tkinter</span><span>Turtle</span></div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-shell section-block experience-section" id="parcours" aria-labelledby="experience-title">
+        <div class="section-heading section-heading-row">
+          <div><p class="eyebrow">03 / Parcours</p><h2 id="experience-title">L’expérience<br /><span>sur le terrain.</span></h2></div>
+          <p class="section-note">Des infrastructures d’entreprise au développement produit, en passant par le support technique.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item"><div class="timeline-date">NOV. 2023 — DÉC. 2024</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-heading"><h3>Développeur web full-stack <span>· Alternance</span></h3><span class="timeline-place">Velyvelo <i>/</i> Paris</span></div><ul><li>Développement d’un système de gestion de stock en React, Node.js, API REST, MySQL et Prisma, conteneurisé avec Docker.</li><li>Réduction de 40 % des erreurs de saisie ; priorisation de plus de 20 tickets par mois sur Trello pour améliorer l’UX/UI.</li></ul></div></article>
+          <article class="timeline-item"><div class="timeline-date">JANV. — FÉVR. 2023</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-heading"><h3>Technicien support &amp; diagnostic <span>· Stage</span></h3><span class="timeline-place">PC Maestro <i>/</i> Cork, Irlande</span></div><ul><li>Support client et diagnostic matériel et logiciel sous Windows, en anglais, dans un environnement anglophone.</li><li>Mise à jour de l’inventaire matériel et conseil client.</li></ul></div></article>
+          <article class="timeline-item"><div class="timeline-date">NOV. — DÉC. 2022</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-heading"><h3>Concepteur-réalisateur de projets technologiques <span>· Stage</span></h3><span class="timeline-place">IUT de Cachan <i>/</i> France</span></div><ul><li>Modélisation 3D sous SolidWorks, prototypage FDM, câblage et soudure de cartes électroniques (PCB), tests fonctionnels.</li></ul></div></article>
+          <article class="timeline-item"><div class="timeline-date">JANV. — AVR. 2022</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-heading"><h3>Développeur junior <span>· À distance</span></h3><span class="timeline-place">Eastechnology</span></div><ul><li>Site WordPress en PHP, plus de 10 plugins personnalisés et shortcodes ; prototype d’application mobile sous GoodBarber.</li><li>Workflows documentaires OneDrive pour coordonner une équipe de cinq personnes à distance.</li></ul></div></article>
+          <article class="timeline-item"><div class="timeline-date">MAI — JUIL. 2021</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-heading"><h3>Assistant administrateur systèmes, réseaux &amp; sécurité <span>· Stage</span></h3><span class="timeline-place">ICF Habitat <i>/</i> Paris</span></div><ul><li>Appui à l’administration de l’infrastructure réseau, des flux et zones IP de plus de cinq sites ; participation au déménagement d’un data center.</li><li>Rédaction de procédures de réponse aux cyberattaques, support N1/N2 et maintenance préventive de sondes PVX.</li></ul></div></article>
+        </div>
+        <div class="education-panel">
+          <div class="education-label"><p class="eyebrow">Formation</p><span>Apprendre, construire, progresser.</span></div>
+          <div class="education-list">
+            <div class="education-item"><span class="education-year">DEPUIS 2026</span><div><h3>Cycle ingénieur en génie informatique</h3><p>Université Mundiapolis · Casablanca <span>Spécialisation cybersécurité prévue en 3e année</span></p></div><span class="education-level">BAC +5 en cours</span></div>
+            <div class="education-item"><span class="education-year">2023 — 2025</span><div><h3>BTS SIO, option SLAM</h3><p>Solutions Logicielles et Applications Métiers · EFREI Paris</p></div><span class="education-level">BAC +2</span></div>
+            <div class="education-item"><span class="education-year">2022 — 2023</span><div><h3>Baccalauréat Systèmes Numériques</h3><p>Option réseaux informatiques et systèmes communicants · Lycée de Cachan</p></div><span class="education-level">BACCALAURÉAT</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell section-block expertise-section" id="competences" aria-labelledby="expertise-title">
+        <div class="section-heading"><p class="eyebrow">04 / Expertise</p><h2 id="expertise-title">Les bons outils.<br /><span>Le bon état d’esprit.</span></h2></div>
+        <div class="expertise-grid">
+          <div class="skills-panel">
+            <article class="skill-group"><div class="skill-icon" aria-hidden="true">⌘</div><div><h3>Systèmes, réseaux &amp; sécurité</h3><p>Linux Fedora CLI, Windows, gestion des flux et zones IP, support N1/N2, réponse aux incidents, Cisco Packet Tracer.</p><div class="tag-row"><span>Linux</span><span>Réseaux</span><span>Réponse aux incidents</span><span>Packet Tracer</span></div></div></article>
+            <article class="skill-group"><div class="skill-icon" aria-hidden="true">〈/〉</div><div><h3>Développement</h3><p>JavaScript, TypeScript, React, Next.js, Vue.js, TailwindCSS, Node.js, PHP, Python, Java, C, POO et API REST.</p><div class="tag-row"><span>React</span><span>Node.js</span><span>Python</span><span>API REST</span></div></div></article>
+            <article class="skill-group"><div class="skill-icon" aria-hidden="true">⛁</div><div><h3>Données &amp; outils</h3><p>MySQL, PostgreSQL, pgAdmin 4, Prisma, Docker, CI/CD, Git/GitHub, Vercel, WordPress, Trello.</p><div class="tag-row"><span>Docker</span><span>PostgreSQL</span><span>GitHub</span><span>Vercel</span></div></div></article>
+            <article class="skill-group"><div class="skill-icon" aria-hidden="true">文</div><div><h3>Langues</h3><p>Français, anglais et arabe.</p><div class="language-list"><span>FR <b>Français</b></span><span>EN <b>Anglais</b></span><span>AR <b>Arabe</b></span></div></div></article>
+          </div>
+          <aside class="cert-panel" aria-labelledby="cert-title">
+            <div class="cert-panel-heading"><div><p class="eyebrow">Apprentissage continu</p><h3 id="cert-title">Certifications</h3></div><span class="cert-seal" aria-hidden="true">✓</span></div>
+            <article class="cert-item"><span class="cert-mark cert-cisco">C</span><div><h4>Networking Basics</h4><p>Cisco Networking Academy <span>Décembre 2026</span></p></div><span class="cert-check" aria-label="Certification complétée">↗</span></article>
+            <article class="cert-item"><span class="cert-mark cert-cyber">C</span><div><h4>Introduction to Cybersecurity</h4><p>Cisco Networking Academy <span>Mai 2026</span></p></div><span class="cert-check" aria-label="Certification complétée">↗</span></article>
+            <article class="cert-item cert-anssi"><span class="cert-mark cert-anssi-mark">A</span><div><h4>SecNumacadémie <span class="cert-org">ANSSI</span></h4><p>Validé le 22 décembre 2025</p><div class="score-grid"><span>Panorama SSI <b>94 %</b></span><span>Authentification <b>84 %</b></span><span>Sécurité internet <b>90 %</b></span><span>Poste de travail <b>84 %</b></span></div></div></article>
+            <p class="cert-footnote">Scores et dates communiqués dans le CV.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="diagnostic-section" aria-labelledby="diagnostic-title">
+        <div class="section-shell diagnostic-inner">
+          <div class="diagnostic-copy"><p class="eyebrow">05 / Mini-check</p><h2 id="diagnostic-title">Votre hygiène numérique,<br /><span>en 30 secondes.</span></h2><p>Une auto-évaluation express des réflexes de sécurité de base. Cochez les habitudes déjà en place pour obtenir un repère — ce n’est ni un audit, ni un diagnostic technique.</p><a class="diagnostic-link" href="#contact">Échanger sur la sécurité <span aria-hidden="true">↗</span></a></div>
+          <form class="checklist-card" id="security-checklist">
+            <div class="checklist-top"><span><span class="status-dot"></span> CHECKLIST · HYGIÈNE NUMÉRIQUE</span><span>30 SEC</span></div>
+            <fieldset><legend>J’ai adopté ces habitudes :</legend>
+              <label class="check-option"><input type="checkbox" name="habit" value="password"><span class="custom-check" aria-hidden="true"></span><span>Des mots de passe uniques, idéalement avec un gestionnaire</span><span class="check-number">01</span></label>
+              <label class="check-option"><input type="checkbox" name="habit" value="mfa"><span class="custom-check" aria-hidden="true"></span><span>L’authentification multifacteur sur mes comptes importants</span><span class="check-number">02</span></label>
+              <label class="check-option"><input type="checkbox" name="habit" value="updates"><span class="custom-check" aria-hidden="true"></span><span>Les mises à jour automatiques du système et des applis</span><span class="check-number">03</span></label>
+              <label class="check-option"><input type="checkbox" name="habit" value="backup"><span class="custom-check" aria-hidden="true"></span><span>Une sauvegarde récente de mes fichiers importants</span><span class="check-number">04</span></label>
+            </fieldset>
+            <div class="checklist-result" id="checklist-result" aria-live="polite"><span>0 / 4</span><span>Cochez vos habitudes pour commencer.</span></div>
+            <div class="checklist-meter" aria-hidden="true"><span id="checklist-meter"></span></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="section-shell section-block contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="section-heading"><p class="eyebrow">06 / Contact</p><h2 id="contact-title">On construit quelque<br /><span>chose ensemble ?</span></h2></div>
+        <div class="contact-grid">
+          <div class="contact-copy"><p>Vous préparez un stage en cybersécurité, systèmes/réseaux ou développement full-stack ? Je suis disponible à Casablanca à partir de mi-juin / juillet 2027 pour un stage d’observation de six semaines minimum.</p>
+            <div class="contact-methods">
+              <a class="contact-method" href="mailto:bachar.alaoui03@gmail.com"><span class="contact-method-icon">✉</span><span><small>E-MAIL</small><strong>bachar.alaoui03@gmail.com</strong></span><span class="contact-arrow">↗</span></a>
+              <a class="contact-method" href="tel:+212780887020"><span class="contact-method-icon">⌕</span><span><small>TÉLÉPHONE</small><strong>+212 7 80 88 70 20</strong></span><span class="contact-arrow">↗</span></a>
+              <a class="contact-method" href="https://wa.me/212780887020" target="_blank" rel="noreferrer"><span class="contact-method-icon whatsapp-icon">◉</span><span><small>WHATSAPP DIRECT</small><strong>M’envoyer un message</strong></span><span class="contact-arrow">↗</span></a>
+            </div>
+            <div class="copy-actions"><button class="copy-button" type="button" data-copy="bachar.alaoui03@gmail.com">Copier l’e-mail <span aria-hidden="true">▣</span></button><button class="copy-button" type="button" data-copy="+212 7 80 88 70 20">Copier le numéro <span aria-hidden="true">▣</span></button><span class="copy-feedback" id="copy-feedback" aria-live="polite"></span></div>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <div class="form-heading"><h3>Écrivez-moi</h3><span>Réponse généralement sous 48 h</span></div>
+            <label for="contact-name">Votre nom</label><input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Comment vous appelez-vous ?" required maxlength="80" />
+            <label for="contact-email">Votre e-mail</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="vous@entreprise.ma" required maxlength="120" />
+            <label for="contact-message">Votre message</label><textarea id="contact-message" name="message" rows="4" placeholder="Parlons de votre projet ou d’une opportunité de stage…" required maxlength="1200"></textarea>
+            <div class="form-submit-row"><label class="visually-hidden" for="contact-channel">Envoyer le message par</label><select id="contact-channel" name="channel"><option value="mail">E-mail</option><option value="whatsapp">WhatsApp</option></select><button class="button button-primary" type="submit">Préparer le message <span aria-hidden="true">↗</span></button></div>
+            <p class="form-note">Votre message est préparé sur votre appareil, sans être stocké sur ce site.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="section-shell footer-inner"><a class="brand" href="#accueil"><span class="brand-mark" aria-hidden="true">B<span>.</span></span><span class="brand-name">Bachar <strong>AM</strong></span></a><p>Conçu avec intention <span aria-hidden="true">·</span> Casablanca, Maroc <span aria-hidden="true">·</span> 2026</p><a class="back-top" href="#accueil">Retour en haut ↑</a></div></footer>
+    <a class="floating-contact" href="https://wa.me/212780887020" target="_blank" rel="noreferrer" aria-label="Contacter Bachar sur WhatsApp"><span aria-hidden="true">◉</span><span class="floating-contact-label">WhatsApp</span></a>
+
+    <dialog class="terminal-dialog" id="terminal-dialog" aria-labelledby="terminal-title">
+      <div class="terminal-window">
+        <div class="terminal-bar"><div class="terminal-bar-title"><span class="terminal-dots"><i></i><i></i><i></i></span><h2 id="terminal-title">bachar@mundiapolis-sec: ~</h2></div><button class="dialog-close terminal-close" type="button" aria-label="Fermer le terminal">×</button></div>
+        <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" aria-label="Sortie du terminal"><p class="terminal-welcome">Bienvenue dans le terminal de Bachar.<br />Tapez <code>help</code> pour voir les commandes disponibles.</p></div>
+        <form class="terminal-form" id="terminal-form" autocomplete="off"><label for="terminal-input"><span>bachar@mundiapolis-sec</span>:<span>~</span>#</label><input id="terminal-input" name="command" type="text" spellcheck="false" autocapitalize="off" aria-label="Commande terminal" /><span class="terminal-cursor" aria-hidden="true"></span></form>
+        <div class="terminal-hint">TAB auto-complétion <span>↑↓ historique</span><span>ESC fermer</span></div>
+      </div>
+    </dialog>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+      <div class="project-dialog-card"><button class="dialog-close project-close" type="button" aria-label="Fermer les détails">×</button><p class="eyebrow" id="project-dialog-type">Projet</p><h2 id="project-dialog-title"></h2><p class="project-dialog-problem"></p><div class="project-dialog-detail"><span>Approche</span><p class="project-dialog-approach"></p></div><div class="project-dialog-detail"><span>Technologies</span><div class="tag-row project-dialog-tags"></div></div><p class="dialog-disclaimer">Présentation basée sur les informations communiquées par Bachar.</p></div>
+    </dialog>
+  </body>
+</html>
