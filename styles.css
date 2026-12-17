@@ -355,7 +355,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .cert-panel-heading .eyebrow { margin-bottom: 4px; font-size: 8px; }
 .cert-panel-heading h3 { margin: 0; font-size: 18px; font-weight: 590; }
 .cert-seal { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid rgba(101, 226, 189, .3); border-radius: 50%; color: var(--mint); font-size: 14px; }
-.cert-item { display: grid; grid-template-columns: 35px 1fr auto; align-items: start; gap: 11px; padding: 16px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; transition: background .2s ease, padding .2s ease; }
+.cert-item { display: grid; grid-template-columns: 48px 1fr auto; align-items: start; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; transition: background .2s ease, padding .2s ease; }
 .cert-item:hover { padding-inline: 5px; background: rgba(255, 255, 255, .025); }
 .cert-badge-image { width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 7px; background: #111a28; object-fit: cover; transition: transform .25s ease, box-shadow .25s ease; }
 .cert-item:hover .cert-badge-image { transform: scale(1.05); box-shadow: 0 5px 16px rgba(0,0,0,.25); }
@@ -367,7 +367,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .cert-item p span { display: block; color: #74839a; }
 .cert-check { color: var(--mint); font-size: 13px; }
 .cert-anssi { align-items: start; border-bottom: 0; padding-bottom: 7px; }
-.cert-anssi-mark { border-color: rgba(240, 191, 116, .27); background: rgba(240, 191, 116, .07); color: var(--amber); }
+.cert-anssi-mark { width: 48px; height: 48px; border-color: rgba(240, 191, 116, .27); background: rgba(240, 191, 116, .07); color: var(--amber); }
 .cert-org { margin-left: 5px; color: var(--amber); font: 8px var(--mono); }
 .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
 .score-grid span { display: flex; justify-content: space-between; gap: 4px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 3px; color: #8998aa; font-size: 8px; }
@@ -408,7 +408,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .contact-method { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 11px; min-height: 66px; border-bottom: 1px solid var(--line); transition: padding .2s ease; }
 .contact-method:hover { padding-inline: 5px; }
 .contact-method-icon { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line-strong); border-radius: 5px; color: var(--cyan); font-size: 16px; }
-.contact-method-icon svg, .linkedin-badge svg { width: 16px; height: 16px; fill: currentColor; }
+.contact-method-icon svg, .linkedin-badge svg { width: 16px; height: 16px; }
+.contact-method-icon .contact-line-icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.linkedin-badge svg { fill: currentColor; }
 .linkedin-icon { color: #83b9ff; }
 .whatsapp-icon { color: var(--mint); }
 .contact-method > span:nth-child(2) { display: grid; }
@@ -446,6 +448,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .back-top { color: #8795a8; font-size: 9px; transition: color .2s ease; }
 .back-top:hover { color: var(--mint); }
 .floating-contact { position: fixed; right: 19px; bottom: 19px; z-index: 8; display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(101, 226, 189, .4); border-radius: 50%; background: #10251f; box-shadow: 0 5px 22px rgba(0, 0, 0, .25); color: var(--mint); font-size: 17px; transition: width .22s ease, border-radius .22s ease, background .22s ease; }
+.floating-whatsapp-icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .floating-contact-label { display: none; margin-left: 7px; font-size: 10px; }
 .floating-contact:hover { width: 120px; border-radius: 24px; background: #16352b; }
 .floating-contact:hover .floating-contact-label { display: inline; }
@@ -592,8 +595,9 @@ dialog::backdrop { background: rgba(4, 7, 12, .76); backdrop-filter: blur(5px); 
   .skill-icon { width: 29px; height: 29px; font-size: 9px; }
   .skill-group p { font-size: 9px; }
   .cert-panel { padding: 17px; }
-  .cert-item { grid-template-columns: 43px 1fr auto; gap: 9px; }
+  .cert-item { grid-template-columns: 42px 1fr auto; gap: 12px; }
   .cert-badge-image { width: 42px; height: 42px; }
+  .cert-anssi-mark { width: 42px; height: 42px; }
   .project-card-actions { gap: 5px; }
   .project-repo-link { font-size: 8px; }
   .diagnostic-inner { grid-template-columns: 1fr; gap: 27px; padding-block: 64px; }
