@@ -121,17 +121,15 @@ let tabCompletionPrefix = "";
 let lastTerminalTrigger = null;
 let copyFeedbackTimer;
 const themeToggle = document.querySelector("#theme-toggle");
-const themeToggleIcon = themeToggle.querySelector(".theme-toggle-icon");
-const themeToggleLabel = themeToggle.querySelector(".theme-toggle-label");
 
 themeToggle.addEventListener("click", () => {
   const lightMode = document.documentElement.dataset.theme !== "light";
+  const nextThemeLabel = `Activer le mode ${lightMode ? "sombre" : "clair"}`;
   document.documentElement.dataset.theme = lightMode ? "light" : "dark";
   themeToggle.setAttribute("aria-pressed", String(lightMode));
-  themeToggle.setAttribute("aria-label", `Activer le mode ${lightMode ? "sombre" : "clair"}`);
-  themeToggleIcon.textContent = lightMode ? "☾" : "☼";
-  themeToggleLabel.textContent = `Mode ${lightMode ? "sombre" : "clair"}`;
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", lightMode ? "#f4f7fb" : "#090d16");
+  themeToggle.setAttribute("aria-label", nextThemeLabel);
+  themeToggle.setAttribute("title", nextThemeLabel);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", lightMode ? "#f4efe5" : "#090d16");
 });
 
 function addTerminalLine(className, text) {
