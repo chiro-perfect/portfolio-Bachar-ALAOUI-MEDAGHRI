@@ -564,6 +564,14 @@ dialog::backdrop { background: rgba(4, 7, 12, .76); backdrop-filter: blur(5px); 
   .contact-grid { gap: 30px; }
   .map-layout { grid-template-columns: .85fr 1.15fr; }
 }
+@media (min-width: 681px) and (max-width: 760px) {
+  .site-header { padding-inline: 18px; }
+  .main-nav { gap: 9px; }
+  .main-nav a { font-size: 10px; }
+  .main-nav .nav-cv-link { padding-inline: 7px; }
+  .header-actions { gap: 6px; }
+  .theme-toggle { width: 32px; }
+}
 @media (max-width: 680px) {
   html { scroll-padding-top: 68px; }
   .section-shell { width: calc(100% - 38px); }
