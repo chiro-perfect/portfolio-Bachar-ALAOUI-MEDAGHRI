@@ -71,9 +71,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .hero-command span { color: var(--mint); }
 .hero-name { margin: 0; color: #f0f5fc; font: 620 clamp(22px, 3.2vw, 37px)/1.14 var(--mono); letter-spacing: -.075em; }
 .hero-name-line { display: block; width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; }
-.hero-name-line:first-child { animation: type-name 760ms steps(13, end) 140ms forwards; }
-.hero-name-line:nth-child(2) { animation: type-surname 560ms steps(8, end) 950ms forwards; }
-.hero-name-cursor { display: inline-block; width: .5em; height: .88em; margin-left: .1em; background: var(--mint); animation: blink 1s steps(2, end) 1.65s infinite; vertical-align: -.08em; }
+.hero-name-line:first-child { animation: type-name 7.8s steps(13, end) infinite; }
+.hero-name-line:nth-child(2) { animation: type-surname 7.8s steps(8, end) infinite; }
+.hero-name-cursor { display: inline-block; width: .5em; height: .88em; margin-left: .1em; background: var(--mint); animation: blink 1s steps(2, end) infinite; vertical-align: -.08em; }
 .hero h1 { margin: 0; font-size: clamp(49px, 6.3vw, 82px); font-weight: 680; letter-spacing: -.077em; line-height: .99; }
 .hero h1 > span, .section-heading h2 > span, .diagnostic-copy h2 > span { color: #728198; }
 .hero-lede { max-width: 555px; margin: 25px 0 27px; color: #a4b1c3; font-size: 17px; line-height: 1.78; }
@@ -112,8 +112,8 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .scroll-cue { position: absolute; bottom: 28px; left: 0; display: flex; align-items: center; gap: 10px; color: #69788f; font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .scroll-cue span { width: 27px; height: 1px; background: var(--mint); }
 @keyframes blink { 50% { opacity: 0; } }
-@keyframes type-name { to { width: 13ch; } }
-@keyframes type-surname { to { width: 9ch; } }
+@keyframes type-name { 0%, 4% { width: 0; } 24%, 63% { width: 13ch; } 70%, 100% { width: 0; } }
+@keyframes type-surname { 0%, 27% { width: 0; } 43%, 60% { width: 8ch; } 67%, 100% { width: 0; } }
 @keyframes float-chip { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @keyframes status-pulse { 0%, 100% { box-shadow: 0 0 5px rgba(101,226,189,.35); } 50% { box-shadow: 0 0 14px rgba(101,226,189,.85); } }
 @keyframes rise-in { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }

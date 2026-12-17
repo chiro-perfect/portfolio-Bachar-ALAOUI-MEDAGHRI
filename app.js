@@ -506,3 +506,43 @@ document.querySelectorAll("[data-map-location]").forEach((button) => {
     mapOpenLink.href = `https://www.openstreetmap.org/?mlat=${location.latitude}&mlon=${location.longitude}#map=13/${location.latitude}/${location.longitude}`;
   });
 });
+
+const profileCode = document.querySelector(".profile-code");
+if (profileCode && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const walker = document.createTreeWalker(profileCode, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const text = node.nodeValue ?? "";
+    if (!text.trim()) continue;
+    textNodes.push({ node, text });
+    node.nodeValue = "";
+  }
+
+  let nodeIndex = 0;
+  let charIndex = 0;
+  const typeProfile = () => {
+    const part = textNodes[nodeIndex];
+    if (!part) {
+      window.setTimeout(() => {
+        textNodes.forEach(({ node }) => { node.nodeValue = ""; });
+        nodeIndex = 0;
+        charIndex = 0;
+        window.setTimeout(typeProfile, 350);
+      }, 1400);
+      return;
+    }
+
+    if (charIndex >= part.text.length) {
+      nodeIndex += 1;
+      charIndex = 0;
+      window.setTimeout(typeProfile, 35);
+      return;
+    }
+
+    part.node.nodeValue += part.text[charIndex];
+    charIndex += 1;
+    window.setTimeout(typeProfile, 34);
+  };
+  window.setTimeout(typeProfile, 500);
+}
