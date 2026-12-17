@@ -49,6 +49,20 @@ const projectDetails = {
     problem: "Explorer un catalogue de films et rendre des révisions plus interactives.",
     approach: "Une interface de streaming connectée à l’API TMDB, accompagnée d’une application de révision créée avec Python, Tkinter et Turtle.",
     tags: ["API TMDB", "Python", "Tkinter", "Turtle"]
+  },
+  smartstorage: {
+    type: "Application Windows · Outil local",
+    title: "SmartStorage Pro",
+    problem: "Consulter l’espace disque et gérer des fichiers sans envoyer les données personnelles vers un service externe.",
+    approach: "Application de bureau Windows avec tableau de bord des disques, tri de fichiers avec aperçu et annulation, et recherche des doublons dans un dossier choisi. Son assistant local fonctionne hors ligne avec des commandes intégrées, sans modèle d’IA générative.",
+    tags: ["Python", "CustomTkinter", "PyInstaller", "Windows"]
+  },
+  pokemonApi: {
+    type: "Backend · API Pokémon",
+    title: "Pokémon Battle API",
+    problem: "Structurer les données de dresseurs et de Pokémon ainsi que les opérations de combat dans un backend.",
+    approach: "API Node.js/TypeScript avec Express et PostgreSQL, structurée autour des données de dresseurs, des Pokémon et des combats.",
+    tags: ["TypeScript", "Express", "PostgreSQL", "API REST"]
   }
 };
 
@@ -62,7 +76,12 @@ const projectFiles = {
   "meta-vision": "metavision",
   "storage": "storage",
   "streamflix": "streamflix",
-  "revision": "streamflix"
+  "revision": "streamflix",
+  "smartstorage": "smartstorage",
+  "smartstorage-pro": "smartstorage",
+  "pokemon": "pokemonApi",
+  "pokemon-api": "pokemonApi",
+  "back-end-pokemon": "pokemonApi"
 };
 const terminalCommands = [
   "help", "whoami", "neofetch", "ls -la projects/", "ls projects/",
@@ -107,14 +126,10 @@ function addTerminalLink(label, href) {
 }
 
 function printProjectListing() {
-  addTerminalLine("terminal-result", "total 7");
+  addTerminalLine("terminal-result", `total ${Object.keys(projectDetails).length}`);
   Object.entries(projectDetails).forEach(([key, project], index) => {
-    const filename = key === "velyvelo" ? "project_velyvelo.md"
-      : key === "infrastructure" ? "project_infrastructure.md"
-      : key === "bots" ? "project_bots.md"
-        : key === "areej" ? "project_areej.md"
-          : key === "metavision" ? "project_metavision.md"
-            : key === "storage" ? "project_storage.md" : "project_streamflix.md";
+    const slug = key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+    const filename = `project_${slug}.md`;
     addTerminalLine("terminal-result", `-rw-r--r-- 1 bachar portfolio ${String(2 + index).padStart(2, "0")} ${filename}  # ${project.title}`);
   });
 }
@@ -159,7 +174,7 @@ async function runTerminalCommand(rawCommand) {
     ["help", "whoami", "neofetch", "ls -la projects/", "cat project_<nom>.md", "certs", "stage", "contact --whatsapp", "contact --mail", "clear"].forEach((item) => {
       addTerminalLine("terminal-result", `  ${item}`);
     });
-    addTerminalLine("terminal-result terminal-dim", "Noms de projets : velyvelo, bots, areej, metavision, storage, streamflix.");
+    addTerminalLine("terminal-result terminal-dim", "Projets : velyvelo, infrastructure, bots, areej, metavision, storage, streamflix, smartstorage, pokemon-api.");
     return;
   }
   if (normalized === "whoami") {
@@ -422,5 +437,72 @@ mobileNav.querySelectorAll("a").forEach((link) => {
     mobileNav.hidden = true;
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+  });
+});
+
+const revealTargets = document.querySelectorAll(
+  ".project-card, .timeline-item, .experience-map, .education-panel, .skill-group, .cert-item, .diagnostic-inner, .contact-grid"
+);
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+  revealTargets.forEach((element) => element.classList.add("is-visible"));
+} else {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach((element, index) => {
+    element.classList.add("reveal-on-scroll");
+    element.style.setProperty("--reveal-delay", `${(index % 4) * 55}ms`);
+    revealObserver.observe(element);
+  });
+}
+
+const mapLocations = {
+  cork: {
+    name: "Cork, Irlande",
+    caption: "Expérience professionnelle en anglais, à Cork.",
+    bbox: "-8.60,51.84,-8.35,51.96",
+    latitude: "51.8985",
+    longitude: "-8.4756"
+  },
+  paris: {
+    name: "Paris, France",
+    caption: "Stages en systèmes, réseaux et développement à Paris.",
+    bbox: "2.20,48.78,2.45,48.93",
+    latitude: "48.8566",
+    longitude: "2.3522"
+  },
+  casablanca: {
+    name: "Casablanca, Maroc",
+    caption: "Formation d’ingénieur à l’Université Mundiapolis.",
+    bbox: "-7.76,33.50,-7.42,33.68",
+    latitude: "33.5731",
+    longitude: "-7.5898"
+  }
+};
+const experienceMap = document.querySelector("#experience-map");
+const mapCaption = document.querySelector("#map-location-caption");
+const mapOpenLink = document.querySelector("#map-open-link");
+document.querySelectorAll("[data-map-location]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const location = mapLocations[button.dataset.mapLocation];
+    if (!location) return;
+    document.querySelectorAll("[data-map-location]").forEach((locationButton) => {
+      const active = locationButton === button;
+      locationButton.classList.toggle("is-active", active);
+      locationButton.setAttribute("aria-pressed", String(active));
+    });
+    const embed = new URLSearchParams({
+      bbox: location.bbox,
+      layer: "mapnik",
+      marker: `${location.latitude},${location.longitude}`
+    });
+    experienceMap.src = `https://www.openstreetmap.org/export/embed.html?${embed}`;
+    experienceMap.title = `Carte OpenStreetMap centrée sur ${location.name}`;
+    mapCaption.textContent = location.caption;
+    mapOpenLink.href = `https://www.openstreetmap.org/?mlat=${location.latitude}&mlon=${location.longitude}#map=13/${location.latitude}/${location.longitude}`;
   });
 });
