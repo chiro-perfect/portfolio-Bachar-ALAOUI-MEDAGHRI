@@ -299,6 +299,15 @@ function openTerminal(trigger) {
   terminalInput.focus();
 }
 
+const profileCard = document.querySelector(".profile-card");
+profileCard.addEventListener("click", () => openTerminal(profileCard));
+profileCard.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+    event.preventDefault();
+    openTerminal(profileCard);
+  }
+});
+
 document.querySelectorAll(".terminal-trigger").forEach((button) => {
   button.addEventListener("click", () => openTerminal(button));
 });
