@@ -12,8 +12,8 @@ const projectDetails = {
     type: "Full-stack · Produit métier",
     title: "Gestion de stock Velyvelo",
     problem: "Des erreurs de saisie ralentissaient le suivi des stocks et compliquaient le travail des équipes.",
-    approach: "Une application de gestion de stock reliée à une API REST et à MySQL. Le projet a réduit de 40 % les erreurs de saisie ; Docker a servi à conteneuriser l’application.",
-    tags: ["React", "Node.js", "API REST", "MySQL", "Prisma", "Docker"]
+    approach: "Deux interfaces dédiées — client et administration — reliées à une API REST et à MySQL. Le projet a réduit de 40 % les erreurs de saisie ; Docker a servi à conteneuriser l’application.",
+    tags: ["React", "Node.js", "API REST", "MySQL", "Prisma", "Docker", "Client", "Administration"]
   },
   infrastructure: {
     type: "Cas d’expérience · Systèmes & réseaux",
@@ -43,19 +43,12 @@ const projectDetails = {
     approach: "Une application web centrée sur la simulation et la prédiction de résultats sportifs. Les détails d’implémentation et la stack ne sont pas précisés dans les informations fournies.",
     tags: ["Application web", "Simulation sportive", "Prédiction"]
   },
-  storage: {
-    type: "Desktop · Maintenance",
-    title: "Storage audit",
-    problem: "Repérer les fichiers qui occupent inutilement de l’espace ou ne sont plus utilisés.",
-    approach: "Un utilitaire desktop Python avec CustomTkinter pour analyser le stockage et aider à identifier les doublons et fichiers inactifs.",
-    tags: ["Python", "CustomTkinter", "Analyse de fichiers"]
-  },
   streamflix: {
-    type: "Interface · Média & apprentissage",
-    title: "StreamFlix & révision interactive",
-    problem: "Explorer un catalogue de films et rendre des révisions plus interactives.",
-    approach: "Une interface de streaming connectée à l’API TMDB, accompagnée d’une application de révision créée avec Python, Tkinter et Turtle.",
-    tags: ["API TMDB", "Python", "Tkinter", "Turtle"]
+    type: "Front-end · Exemple de site de streaming",
+    title: "Stream Flix",
+    problem: "Présenter une interface front-end de catalogue de films et de séries.",
+    approach: "Prototype front-end de site de streaming avec navigation parmi des films et des séries, alimenté par l’API TMDB.",
+    tags: ["HTML", "CSS", "JavaScript", "API TMDB"]
   },
   smartstorage: {
     type: "Application Windows · Outil local",
@@ -70,13 +63,6 @@ const projectDetails = {
     problem: "Faire vivre des parties Pokémon entre amis grâce à la collection de cartes, aux combats et aux mini-jeux sur Discord.",
     approach: "Le bot propose les commandes /carte et /deck pour la collection, /deckduel pour les combats stratégiques avec énergie et vol de carte, /evolve pour le défi P.F.C. et /devine pour les mini-jeux de flou et de génération romaine.",
     tags: ["Discord", "Pokédollars", "Deck", "Combats", "Mini-jeux"]
-  },
-  pokemonApi: {
-    type: "Backend · API Pokémon",
-    title: "Pokémon Battle API",
-    problem: "Structurer les données de dresseurs et de Pokémon ainsi que les opérations de combat dans un backend.",
-    approach: "API Node.js/TypeScript avec Express et PostgreSQL, structurée autour des données de dresseurs, des Pokémon et des combats.",
-    tags: ["TypeScript", "Express", "PostgreSQL", "API REST"]
   },
   mindcolor: {
     type: "Jeu web · Mémoire visuelle",
@@ -97,16 +83,11 @@ const projectFiles = {
   "areej": "areej",
   "metavision": "metavision",
   "meta-vision": "metavision",
-  "storage": "storage",
   "streamflix": "streamflix",
-  "revision": "streamflix",
   "smartstorage": "smartstorage",
   "smartstorage-pro": "smartstorage",
   "pokebot": "pokebot",
   "poke-bot": "pokebot",
-  "pokemon": "pokemonApi",
-  "pokemon-api": "pokemonApi",
-  "back-end-pokemon": "pokemonApi",
   "mindcolor": "mindcolor",
   "mind-color": "mindcolor",
   "mind-colour": "mindcolor",
@@ -214,7 +195,7 @@ async function runTerminalCommand(rawCommand) {
     ["help", "whoami", "neofetch", "ls -la projects/", "cat project_<nom>.md", "certs", "stage", "contact --whatsapp", "contact --mail", "clear"].forEach((item) => {
       addTerminalLine("terminal-result", `  ${item}`);
     });
-    addTerminalLine("terminal-result terminal-dim", "Projets : hib, velyvelo, infrastructure, bots, areej, metavision, storage, streamflix, smartstorage, pokebot, pokemon-api, mindcolor.");
+    addTerminalLine("terminal-result terminal-dim", "Projets : hib, velyvelo, infrastructure, bots, areej, metavision, streamflix, smartstorage, pokebot, mindcolor.");
     return;
   }
   if (normalized === "whoami") {
