@@ -1,6 +1,13 @@
 "use strict";
 
 const projectDetails = {
+  hib: {
+    type: "Application web · Gestion de restaurant",
+    title: "HIB — Gestion de restaurant",
+    problem: "Réunir les opérations du restaurant dans une application claire, avec des espaces adaptés aux clients, aux gérants et à la direction.",
+    approach: "Application web portable avec interfaces par rôle et stockage local dans SQLite, servie par Node.js sans dépendances externes.",
+    tags: ["HTML", "CSS", "JavaScript", "Node.js", "SQLite"]
+  },
   velyvelo: {
     type: "Full-stack · Produit métier",
     title: "Gestion de stock Velyvelo",
@@ -81,6 +88,8 @@ const projectDetails = {
 };
 
 const projectFiles = {
+  "hib": "hib",
+  "hib-restaurant": "hib",
   "velyvelo": "velyvelo",
   "stock": "velyvelo",
   "infrastructure": "infrastructure",
@@ -205,7 +214,7 @@ async function runTerminalCommand(rawCommand) {
     ["help", "whoami", "neofetch", "ls -la projects/", "cat project_<nom>.md", "certs", "stage", "contact --whatsapp", "contact --mail", "clear"].forEach((item) => {
       addTerminalLine("terminal-result", `  ${item}`);
     });
-    addTerminalLine("terminal-result terminal-dim", "Projets : velyvelo, infrastructure, bots, areej, metavision, storage, streamflix, smartstorage, pokebot, pokemon-api, mindcolor.");
+    addTerminalLine("terminal-result terminal-dim", "Projets : hib, velyvelo, infrastructure, bots, areej, metavision, storage, streamflix, smartstorage, pokebot, pokemon-api, mindcolor.");
     return;
   }
   if (normalized === "whoami") {
@@ -232,7 +241,7 @@ async function runTerminalCommand(rawCommand) {
     const match = filename.match(/^project_([a-z0-9-]+)\.md$/);
     const key = match && projectFiles[match[1]];
     if (!key) {
-      addTerminalLine("terminal-result terminal-dim", "Fichier de projet introuvable. Essayez : cat project_velyvelo.md");
+      addTerminalLine("terminal-result terminal-dim", "Fichier de projet introuvable. Essayez : cat project_hib.md");
       return;
     }
     const project = projectDetails[key];

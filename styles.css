@@ -204,6 +204,8 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .project-card[hidden] { display: none; }
 .project-visual { position: relative; display: grid; height: 205px; overflow: hidden; place-items: center; border-bottom: 1px solid var(--line); }
 .visual-corner { position: absolute; right: 14px; bottom: 12px; color: rgba(219, 231, 245, .5); font: 8px var(--mono); letter-spacing: .08em; }
+.visual-hib { background: #0c211b; }
+.hib-preview-image { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .visual-inventory { background: radial-gradient(ellipse at 70% 30%, rgba(47, 127, 150, .24), transparent 50%), linear-gradient(140deg, #10232c, #111b29 60%, #151729); }
 .visual-window { width: 71%; max-width: 420px; overflow: hidden; border: 1px solid rgba(176, 202, 221, .2); border-radius: 6px; background: rgba(11, 19, 30, .92); box-shadow: 0 14px 35px rgba(0, 0, 0, .32); transform: perspective(600px) rotateY(-7deg) rotateX(3deg); }
 .visual-window-bar { display: flex; height: 25px; align-items: center; gap: 4px; padding: 0 9px; border-bottom: 1px solid var(--line); }
