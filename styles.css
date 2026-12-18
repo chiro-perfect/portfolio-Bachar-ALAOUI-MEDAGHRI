@@ -11,6 +11,7 @@
   --dim: #69788f;
   --cyan: #66d9ee;
   --mint: #65e2bd;
+  --mint-contrast: #65e2bd;
   --amber: #f0bf74;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -29,7 +30,7 @@
   --muted: #6d6053;
   --dim: #887968;
   --cyan: #2a7883;
-  --mint: #557b59;
+  --mint-contrast: #557b59;
   --amber: #a7682e;
 }
 
@@ -74,8 +75,8 @@ button { color: inherit; }
 .theme-toggle { display: inline-grid; width: 36px; min-height: 34px; place-items: center; padding: 0; border: 1px solid var(--line-strong); border-radius: 5px; background: transparent; color: var(--text); cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease; }
 .theme-toggle:hover { border-color: var(--mint); background: rgba(101, 226, 189, .08); }
 .theme-toggle-icon { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.theme-icon-sun { color: var(--amber); }
-.theme-icon-moon { display: none; color: var(--cyan); }
+.theme-icon-sun { color: var(--mint); }
+.theme-icon-moon { display: none; color: var(--amber); }
 .button-small { min-height: 36px; padding-inline: 13px; font-size: 11px; }
 .button-outline { border-color: var(--line-strong); background: transparent; color: var(--text); }
 .button-outline:hover { border-color: var(--mint); color: var(--mint); }
@@ -697,9 +698,14 @@ dialog::backdrop { background: rgba(4, 7, 12, .76); backdrop-filter: blur(5px); 
   .terminal-form label { font-size: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .hero-name-line:first-child, .hero-name-line:nth-child(2) { width: auto; max-width: none; overflow: visible; animation: none; }
-  .hero-name-cursor { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  *:not(.hero-name-line):not(.hero-name-cursor):not(.profile-card),
+  *:not(.hero-name-line):not(.hero-name-cursor):not(.profile-card)::before,
+  *:not(.hero-name-line):not(.hero-name-cursor):not(.profile-card)::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .hero-name-line:first-child { animation: type-name 7.8s steps(13, end) infinite !important; }
+  .hero-name-line:nth-child(2) { animation: type-surname 7.8s steps(9, end) infinite !important; }
+  .hero-name-cursor { animation: blink .8s steps(2, end) infinite !important; }
+  .profile-card { animation: card-float 6s ease-in-out infinite, card-cloud 6s ease-in-out infinite !important; }
 }
 
 .reveal-on-scroll { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.25,1); transition-delay: var(--reveal-delay, 0ms); }
@@ -713,8 +719,8 @@ dialog::backdrop { background: rgba(4, 7, 12, .76); backdrop-filter: blur(5px); 
 :root[data-theme="light"] .mode-button.is-active { background: #eee4d6; color: #30271f; }
 :root[data-theme="light"] .theme-icon-sun { display: none; }
 :root[data-theme="light"] .theme-icon-moon { display: block; }
-:root[data-theme="light"] .theme-toggle:hover { background: rgba(85, 123, 89, .1); }
-:root[data-theme="light"] .button-primary { border-color: #557b59; background: #557b59; color: #ffffff; }
+:root[data-theme="light"] .theme-toggle:hover { border-color: var(--mint-contrast); background: rgba(85, 123, 89, .1); }
+:root[data-theme="light"] .button-primary { border-color: var(--mint-contrast); background: var(--mint-contrast); color: #ffffff; }
 :root[data-theme="light"] .button-primary:hover { border-color: #45684a; background: #45684a; }
 :root[data-theme="light"] .hero-copy > .eyebrow { color: #6d6053; }
 :root[data-theme="light"] .hero-name { color: #30271f; text-shadow: none; }
@@ -771,3 +777,8 @@ dialog::backdrop { background: rgba(4, 7, 12, .76); backdrop-filter: blur(5px); 
 :root[data-theme="light"] button:hover, :root[data-theme="light"] .nav-cv-link:hover, :root[data-theme="light"] .project-quick-links a:hover, :root[data-theme="light"] .linkedin-badge:hover { box-shadow: 0 5px 13px rgba(80, 57, 34, .17); }
 :root[data-theme="light"] .stat-card, :root[data-theme="light"] .cv-preview, :root[data-theme="light"] .project-card, :root[data-theme="light"] .experience-map, :root[data-theme="light"] .education-panel, :root[data-theme="light"] .skills-panel, :root[data-theme="light"] .cert-panel, :root[data-theme="light"] .checklist-card, :root[data-theme="light"] .contact-form { box-shadow: 0 6px 18px rgba(80, 57, 34, .08); }
 :root[data-theme="light"] .project-card:hover { box-shadow: 0 12px 28px rgba(80, 57, 34, .15); }
+:root[data-theme="light"] ::selection { color: #fffaf1; background: var(--mint-contrast); }
+:root[data-theme="light"] .skip-link { color: #fffaf1; background: var(--mint-contrast); }
+:root[data-theme="light"] .brand-mark span, :root[data-theme="light"] .main-nav a:hover, :root[data-theme="light"] .mobile-nav a:hover, :root[data-theme="light"] .mobile-nav a:last-child, :root[data-theme="light"] .main-nav .nav-cv-link, :root[data-theme="light"] .main-nav .nav-cv-link:hover, :root[data-theme="light"] .mode-button[data-view="terminal"].is-active, :root[data-theme="light"] .eyebrow, :root[data-theme="light"] .hero-command span, :root[data-theme="light"] .availability-icon, :root[data-theme="light"] .availability-inner > a, :root[data-theme="light"] .stat-card strong, :root[data-theme="light"] .filter-button:hover, :root[data-theme="light"] .filter-button.is-active, :root[data-theme="light"] .project-quick-links a, :root[data-theme="light"] .timeline-place.map-link, :root[data-theme="light"] .education-item p span, :root[data-theme="light"] .education-level, :root[data-theme="light"] .skill-icon, :root[data-theme="light"] .cert-seal, :root[data-theme="light"] .cert-check, :root[data-theme="light"] .score-grid b, :root[data-theme="light"] .diagnostic-link, :root[data-theme="light"] .checklist-result > span:first-child, :root[data-theme="light"] .contact-method-icon, :root[data-theme="light"] .whatsapp-icon, :root[data-theme="light"] .copy-button span, :root[data-theme="light"] .copy-feedback, :root[data-theme="light"] .map-attribution span, :root[data-theme="light"] .footer-inner > p span, :root[data-theme="light"] .button-outline:hover { color: var(--mint-contrast); }
+:root[data-theme="light"] .main-nav .nav-cv-link:hover { border-color: var(--mint-contrast); }
+:root[data-theme="light"] .main-nav .nav-cv-link { border-color: rgba(85, 123, 89, .35); background: rgba(85, 123, 89, .06); }
