@@ -39,9 +39,9 @@ const projectDetails = {
   metavision: {
     type: "Application web · Sport",
     title: "META-VISION",
-    problem: "Rendre une expérience de simulation et de prédiction sportive accessible depuis une interface web.",
-    approach: "Une application web centrée sur la simulation et la prédiction de résultats sportifs. Les détails d’implémentation et la stack ne sont pas précisés dans les informations fournies.",
-    tags: ["Application web", "Simulation sportive", "Prédiction"]
+    problem: "Présenter les calendriers et résultats sportifs réels sans confondre ces données avec des scores de simulation.",
+    approach: "Un tableau de matchs Bundesliga, Premier League et Ligue des champions alimenté par OpenLigaDB, avec météo Open-Meteo. Le simulateur reste pédagogique et n’annonce pas de prédictions fiables.",
+    tags: ["Next.js", "OpenLigaDB", "Open-Meteo", "Simulation pédagogique"]
   },
   streamflix: {
     type: "Front-end · Exemple de site de streaming",
@@ -490,10 +490,37 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("Intersec
   });
 }
 
+const timeline = document.querySelector(".timeline");
+if (timeline) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) {
+    timeline.style.setProperty("--timeline-progress", "1");
+  } else {
+    let updatePending = false;
+    const updateTimelineProgress = () => {
+      updatePending = false;
+      const bounds = timeline.getBoundingClientRect();
+      const start = window.innerHeight * 0.78;
+      const finish = window.innerHeight * 0.22;
+      const travel = bounds.height + start - finish;
+      const progress = Math.min(1, Math.max(0, (start - bounds.top) / travel));
+      timeline.style.setProperty("--timeline-progress", String(progress));
+    };
+    const scheduleTimelineUpdate = () => {
+      if (updatePending) return;
+      updatePending = true;
+      window.requestAnimationFrame(updateTimelineProgress);
+    };
+    updateTimelineProgress();
+    window.addEventListener("scroll", scheduleTimelineUpdate, { passive: true });
+    window.addEventListener("resize", scheduleTimelineUpdate);
+  }
+}
+
 const mapLocations = {
   cork: {
     name: "Cork, Irlande",
-    caption: "Expérience professionnelle en anglais, à Cork.",
+    caption: "Stage d’un mois chez PC Maestro : support et diagnostic en anglais, à Cork.",
     bbox: "-8.60,51.84,-8.35,51.96",
     latitude: "51.8985",
     longitude: "-8.4756"
