@@ -21,6 +21,20 @@ const projectDetails = {
     problem: "Réunir les opérations du restaurant dans une application claire, avec des espaces adaptés aux clients, aux gérants et à la direction.",
     approach: "Application web servie par Node.js 22.5 ou plus récent, avec des espaces client, gérant et direction et des opérations enregistrées dans une base SQLite locale. Une version portable avec Node.js inclus est également disponible.",
     tags: ["HTML", "CSS", "JavaScript", "Node.js", "SQLite"]
+  },
+  streamflix: {
+    type: "Site web · Catalogue de films et séries",
+    title: "Streamflix",
+    problem: "Créer une interface de streaming complète qui permette de parcourir des films et séries, consulter leurs détails et mémoriser une sélection.",
+    approach: "Application web HTML/CSS/JavaScript connectée à l’API TMDB via une fonction serveur afin de préserver les informations d’accès côté serveur.",
+    tags: ["HTML", "CSS", "JavaScript", "API TMDB", "Vercel"]
+  },
+  mindcolor: {
+    type: "Mini-jeu web · Mémoire et couleurs",
+    title: "MindColor",
+    problem: "Proposer un jeu rapide et amusant qui entraîne la mémoire visuelle avec une progression simple.",
+    approach: "Mini-jeu navigateur basé sur des séquences de couleurs, avec une grille interactive et une logique de mémorisation.",
+    tags: ["HTML", "CSS", "TypeScript", "Jeu"]
   }
 };
 
@@ -29,7 +43,10 @@ const projectFiles = {
   "smartstorage-pro": "smartstorage",
   "easystock": "easystock",
   "hib": "hib",
-  "hib-restaurant": "hib"
+  "hib-restaurant": "hib",
+  "streamflix": "streamflix",
+  "mindcolor": "mindcolor",
+  "mindcolorr": "mindcolor"
 };
 const terminalCommands = [
   "help", "whoami", "neofetch", "ls -la projects/", "ls projects/",
@@ -133,7 +150,7 @@ async function runTerminalCommand(rawCommand) {
     ["help", "whoami", "neofetch", "ls -la projects/", "cat project_<nom>.md", "certs", "stage", "contact --whatsapp", "contact --mail", "clear"].forEach((item) => {
       addTerminalLine("terminal-result", `  ${item}`);
     });
-    addTerminalLine("terminal-result terminal-dim", "Projets sélectionnés : smartstorage, easystock, hib.");
+    addTerminalLine("terminal-result terminal-dim", "Projets : smartstorage, easystock, hib, streamflix, mindcolor.");
     return;
   }
   if (normalized === "whoami") {
