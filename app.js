@@ -612,3 +612,52 @@ if (profileCode && !window.matchMedia("(prefers-reduced-motion: reduce)").matche
   };
   window.setTimeout(typeProfile, 500);
 }
+
+const finePointer = window.matchMedia("(pointer: fine)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (finePointer.matches && !reducedMotion.matches) {
+  const cursorDot = document.createElement("span");
+  const cursorRing = document.createElement("span");
+  cursorDot.className = "cyber-cursor-dot";
+  cursorRing.className = "cyber-cursor-ring";
+  cursorDot.setAttribute("aria-hidden", "true");
+  cursorRing.setAttribute("aria-hidden", "true");
+  document.body.append(cursorDot, cursorRing);
+  document.body.classList.add("cyber-cursor");
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let ringX = mouseX;
+  let ringY = mouseY;
+
+  const renderCursor = () => {
+    ringX += (mouseX - ringX) * 0.18;
+    ringY += (mouseY - ringY) * 0.18;
+    cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+    cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+    window.requestAnimationFrame(renderCursor);
+  };
+
+  document.addEventListener("pointermove", (event) => {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+    document.body.classList.remove("cyber-cursor-hidden");
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => {
+    document.body.classList.add("cyber-cursor-hidden");
+  });
+  document.documentElement.addEventListener("pointerenter", () => {
+    document.body.classList.remove("cyber-cursor-hidden");
+  });
+  document.addEventListener("pointerdown", () => {
+    document.body.classList.add("cyber-cursor-click");
+  }, { passive: true });
+  document.addEventListener("pointerup", () => {
+    document.body.classList.remove("cyber-cursor-click");
+  }, { passive: true });
+  document.querySelectorAll("a, button, input, textarea, select, [role='button'], [data-project], [data-map-location]").forEach((element) => {
+    element.addEventListener("pointerenter", () => document.body.classList.add("cyber-cursor-active"), { passive: true });
+    element.addEventListener("pointerleave", () => document.body.classList.remove("cyber-cursor-active"), { passive: true });
+  });
+  renderCursor();
+}
