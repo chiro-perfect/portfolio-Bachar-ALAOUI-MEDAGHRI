@@ -1,106 +1,35 @@
 "use strict";
 
 const projectDetails = {
-  clacktype: {
-    type: "Application web · Éditeur de texte",
-    title: "MyTypewriter",
-    problem: "Créer une expérience d’écriture moderne qui conserve le geste, les sensations visuelles et les retours sonores d’une machine à écrire.",
-    approach: "Application statique en HTML, CSS et JavaScript avec éditeur riche, rail mécanique, sons synthétisés par Web Audio, deux modes de déplacement, import PDF rééditable et exports documentaires.",
-    tags: ["HTML", "CSS", "JavaScript", "AudioContext", "PDF.js", "html2pdf"]
+  smartstorage: {
+    type: "Application Windows · Stockage et fichiers",
+    title: "SmartStorage Pro",
+    problem: "Consulter l’espace disque et organiser des fichiers sans envoyer les données personnelles vers un service externe.",
+    approach: "Application Windows avec tableau de bord des disques, aperçu avant tri et annulation, et recherche des doublons dans un dossier choisi. Les fichiers restent sur le PC.",
+    tags: ["Python", "CustomTkinter", "PyInstaller", "Windows"]
+  },
+  easystock: {
+    type: "Gestion de stock · Client & administration",
+    title: "EasyStock",
+    problem: "Gérer produits et commandes à travers une interface client et un outil d’administration.",
+    approach: "Deux applications publiques : un site client développé en PHP avec MySQL et une application d’administration Electron/Node.js reliée à la même base MySQL.",
+    tags: ["PHP", "MySQL", "Electron", "Node.js", "Client", "Administration"]
   },
   hib: {
     type: "Application web · Gestion de restaurant",
     title: "HIB — Gestion de restaurant",
     problem: "Réunir les opérations du restaurant dans une application claire, avec des espaces adaptés aux clients, aux gérants et à la direction.",
-    approach: "Application web portable avec interfaces par rôle et stockage local dans SQLite, servie par Node.js sans dépendances externes.",
+    approach: "Application web servie par Node.js 22.5 ou plus récent, avec des espaces client, gérant et direction et des opérations enregistrées dans une base SQLite locale. Une version portable avec Node.js inclus est également disponible.",
     tags: ["HTML", "CSS", "JavaScript", "Node.js", "SQLite"]
-  },
-  velyvelo: {
-    type: "Full-stack · Produit métier",
-    title: "Gestion de stock Velyvelo",
-    problem: "Des erreurs de saisie ralentissaient le suivi des stocks et compliquaient le travail des équipes.",
-    approach: "Deux interfaces dédiées — client et administration — reliées à une API REST et à MySQL. Le projet a réduit de 40 % les erreurs de saisie ; Docker a servi à conteneuriser l’application.",
-    tags: ["React", "Node.js", "API REST", "MySQL", "Prisma", "Docker", "Client", "Administration"]
-  },
-  infrastructure: {
-    type: "Cas d’expérience · Systèmes & réseaux",
-    title: "Infrastructure multi-sites — ICF Habitat",
-    problem: "Contribuer à l’administration réseau et sécurité d’une infrastructure couvrant plusieurs sites et à la préparation des équipes face aux cyberattaques.",
-    approach: "Appui sur les flux et zones IP de plus de cinq sites, participation au déménagement d’un data center, rédaction de procédures de réponse aux cyberattaques, support N1/N2 et maintenance préventive de sondes PVX.",
-    tags: ["Réseaux", "Zones IP", "Réponse aux incidents", "Support N1/N2", "ICF Habitat"]
-  },
-  bots: {
-    type: "Automatisation · Bots",
-    title: "Bots & outils du quotidien",
-    problem: "Automatiser des interactions courantes, de l’assistance sur Discord au calcul de tarifs de transport à Casablanca.",
-    approach: "Des bots Discord en Python avec commandes, voix et intégration IA ; un calculateur de tarifs WhatsApp réalisé en Node.js avec Baileys ; un outil desktop pour analyser le stockage et repérer les doublons ou fichiers inactifs.",
-    tags: ["Python", "Discord", "Node.js", "Baileys", "CustomTkinter"]
-  },
-  areej: {
-    type: "E-commerce · Bilingue",
-    title: "Areej Al Musk",
-    problem: "Présenter une offre e-commerce dans deux langues et faciliter le passage de la découverte à la commande.",
-    approach: "Une vitrine bilingue français/arabe avec commande directe par WhatsApp. Le parcours permet de prendre contact sans panier de paiement intégré.",
-    tags: ["Site vitrine", "Français", "Arabe", "WhatsApp"]
-  },
-  metavision: {
-    type: "Application web · Sport",
-    title: "META-VISION",
-    problem: "Présenter les calendriers et résultats sportifs réels sans confondre ces données avec des scores de simulation.",
-    approach: "Un tableau de matchs Bundesliga, Premier League et Ligue des champions alimenté par OpenLigaDB, avec météo Open-Meteo. Le simulateur reste pédagogique et n’annonce pas de prédictions fiables.",
-    tags: ["Next.js", "OpenLigaDB", "Open-Meteo", "Simulation pédagogique"]
-  },
-  streamflix: {
-    type: "Front-end · Exemple de site de streaming",
-    title: "Stream Flix",
-    problem: "Présenter une interface front-end de catalogue de films et de séries.",
-    approach: "Prototype front-end de site de streaming avec navigation parmi des films et des séries, alimenté par l’API TMDB.",
-    tags: ["HTML", "CSS", "JavaScript", "API TMDB"]
-  },
-  smartstorage: {
-    type: "Application Windows · Outil local",
-    title: "SmartStorage Pro",
-    problem: "Consulter l’espace disque et gérer des fichiers sans envoyer les données personnelles vers un service externe.",
-    approach: "Application de bureau Windows avec tableau de bord des disques, tri de fichiers avec aperçu et annulation, et recherche des doublons dans un dossier choisi. Son assistant local fonctionne hors ligne avec des commandes intégrées, sans modèle d’IA générative.",
-    tags: ["Python", "CustomTkinter", "PyInstaller", "Windows"]
-  },
-  pokebot: {
-    type: "Bot Discord · Collection & mini-jeux",
-    title: "PokéBot — L’Aventure Pokémon Ultime",
-    problem: "Faire vivre des parties Pokémon entre amis grâce à la collection de cartes, aux combats et aux mini-jeux sur Discord.",
-    approach: "Le bot propose les commandes /carte et /deck pour la collection, /deckduel pour les combats stratégiques avec énergie et vol de carte, /evolve pour le défi P.F.C. et /devine pour les mini-jeux de flou et de génération romaine.",
-    tags: ["Discord", "Pokédollars", "Deck", "Combats", "Mini-jeux"]
-  },
-  mindcolor: {
-    type: "Jeu web · Mémoire visuelle",
-    title: "Mind Color",
-    problem: "Mettre à l’épreuve la mémoire visuelle en observant puis en reproduisant une séquence de cases colorées.",
-    approach: "Jeu de navigateur en TypeScript avec Vite, HTML et CSS. Une grille interactive de 16 cases affiche une séquence à mémoriser ; chaque manche réussie ajoute un point, et une erreur termine la partie.",
-    tags: ["TypeScript", "Vite", "HTML", "CSS"]
   }
 };
 
 const projectFiles = {
-  "clacktype": "clacktype",
-  "mytypewriter": "clacktype",
-  "hib": "hib",
-  "hib-restaurant": "hib",
-  "velyvelo": "velyvelo",
-  "stock": "velyvelo",
-  "infrastructure": "infrastructure",
-  "bots": "bots",
-  "areej": "areej",
-  "metavision": "metavision",
-  "meta-vision": "metavision",
-  "streamflix": "streamflix",
   "smartstorage": "smartstorage",
   "smartstorage-pro": "smartstorage",
-  "pokebot": "pokebot",
-  "poke-bot": "pokebot",
-  "mindcolor": "mindcolor",
-  "mind-color": "mindcolor",
-  "mind-colour": "mindcolor",
-  "mindcolorr": "mindcolor"
+  "easystock": "easystock",
+  "hib": "hib",
+  "hib-restaurant": "hib"
 };
 const terminalCommands = [
   "help", "whoami", "neofetch", "ls -la projects/", "ls projects/",
@@ -204,7 +133,7 @@ async function runTerminalCommand(rawCommand) {
     ["help", "whoami", "neofetch", "ls -la projects/", "cat project_<nom>.md", "certs", "stage", "contact --whatsapp", "contact --mail", "clear"].forEach((item) => {
       addTerminalLine("terminal-result", `  ${item}`);
     });
-    addTerminalLine("terminal-result terminal-dim", "Projets : clacktype, hib, velyvelo, infrastructure, bots, areej, metavision, streamflix, smartstorage, pokebot, mindcolor.");
+    addTerminalLine("terminal-result terminal-dim", "Projets sélectionnés : smartstorage, easystock, hib.");
     return;
   }
   if (normalized === "whoami") {
