@@ -3,7 +3,7 @@
 const projectDetails = {
   clacktype: {
     type: "Application web · Éditeur de texte",
-    title: "ClackType",
+    title: "MyTypewriter",
     problem: "Créer une expérience d’écriture moderne qui conserve le geste, les sensations visuelles et les retours sonores d’une machine à écrire.",
     approach: "Application statique en HTML, CSS et JavaScript avec éditeur riche, rail mécanique, sons synthétisés par Web Audio, deux modes de déplacement, import PDF rééditable et exports documentaires.",
     tags: ["HTML", "CSS", "JavaScript", "AudioContext", "PDF.js", "html2pdf"]
