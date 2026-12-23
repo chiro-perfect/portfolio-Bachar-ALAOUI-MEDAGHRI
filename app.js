@@ -27,14 +27,28 @@ const projectDetails = {
     title: "Streamflix",
     problem: "Créer une interface de streaming complète qui permette de parcourir des films et séries, consulter leurs détails et mémoriser une sélection.",
     approach: "Application web HTML/CSS/JavaScript connectée à l’API TMDB via une fonction serveur afin de préserver les informations d’accès côté serveur.",
-    tags: ["HTML", "CSS", "JavaScript", "API TMDB", "Vercel"]
+    tags: ["HTML", "CSS", "JavaScript", "API TMDB", "Vercel"],
+    liveUrl: "https://streamflix-rosy.vercel.app",
+    repoUrl: "https://github.com/chiro-perfect/streamflix"
   },
   mindcolor: {
     type: "Mini-jeu web · Mémoire et couleurs",
     title: "MindColor",
     problem: "Proposer un jeu rapide et amusant qui entraîne la mémoire visuelle avec une progression simple.",
     approach: "Mini-jeu navigateur basé sur des séquences de couleurs, avec une grille interactive et une logique de mémorisation.",
-    tags: ["HTML", "CSS", "TypeScript", "Jeu"]
+    tags: ["HTML", "CSS", "TypeScript", "Jeu"],
+    liveUrl: "https://mindcolorr.vercel.app",
+    repoUrl: "https://github.com/chiro-perfect/mindcolorr"
+  },
+  pokebot: {
+    type: "Bot Discord · Jeu et collection",
+    title: "PokeBot",
+    problem: "Créer une expérience de jeu Pokémon persistante directement dans Discord.",
+    approach: "Bot Python Discord.py connecté à PokeAPI avec collection de cartes, decks, évolutions, duels, économie, récompenses et quiz avec défloutage.",
+    tags: ["Python", "Discord.py", "PokeAPI", "OpenCV", "JSON"],
+    liveUrl: "https://discord.com/oauth2/authorize?client_id=1424471720668172504&permissions=8&integration_type=0&scope=bot",
+    liveLabel: "Ajouter PokeBot à Discord",
+    repoUrl: "https://github.com/chiro-perfect/POKEBOT"
   }
 };
 
@@ -46,7 +60,9 @@ const projectFiles = {
   "hib-restaurant": "hib",
   "streamflix": "streamflix",
   "mindcolor": "mindcolor",
-  "mindcolorr": "mindcolor"
+  "mindcolorr": "mindcolor",
+  "pokebot": "pokebot",
+  "poke-bot": "pokebot"
 };
 const terminalCommands = [
   "help", "whoami", "neofetch", "ls -la projects/", "ls projects/",
@@ -150,7 +166,7 @@ async function runTerminalCommand(rawCommand) {
     ["help", "whoami", "neofetch", "ls -la projects/", "cat project_<nom>.md", "certs", "stage", "contact --whatsapp", "contact --mail", "clear"].forEach((item) => {
       addTerminalLine("terminal-result", `  ${item}`);
     });
-    addTerminalLine("terminal-result terminal-dim", "Projets : smartstorage, easystock, hib, streamflix, mindcolor.");
+    addTerminalLine("terminal-result terminal-dim", "Projets : smartstorage, easystock, hib, streamflix, mindcolor, pokebot.");
     return;
   }
   if (normalized === "whoami") {
@@ -342,6 +358,15 @@ document.querySelectorAll("[data-project]").forEach((button) => {
       element.textContent = tag;
       return element;
     }));
+    const liveLink = document.querySelector(".project-dialog-live");
+    const repoLink = document.querySelector(".project-dialog-repo");
+    liveLink.hidden = !project.liveUrl;
+    repoLink.hidden = !project.repoUrl;
+    if (project.liveUrl) {
+      liveLink.href = project.liveUrl;
+      liveLink.textContent = `${project.liveLabel || "Voir le projet en ligne"} ↗`;
+    }
+    if (project.repoUrl) repoLink.href = project.repoUrl;
     projectDialog.showModal();
   });
 });
