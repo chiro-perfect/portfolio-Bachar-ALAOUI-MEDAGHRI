@@ -49,6 +49,16 @@ const projectDetails = {
     liveUrl: "https://discord.com/oauth2/authorize?client_id=1424471720668172504&permissions=8&integration_type=0&scope=bot",
     liveLabel: "Ajouter PokeBot à Discord",
     repoUrl: "https://github.com/chiro-perfect/POKEBOT"
+  },
+  mytypewriter: {
+    type: "Éditeur web · Interface machine à écrire",
+    title: "MyTypewriter",
+    problem: "Créer une expérience d’écriture simple, immersive et agréable directement dans le navigateur.",
+    approach: "Éditeur web en HTML, CSS et JavaScript inspiré d’une machine à écrire, avec une interface typographique et des interactions d’écriture.",
+    tags: ["HTML", "CSS", "JavaScript", "Éditeur", "Vercel"],
+    liveUrl: "https://clacktype.vercel.app/",
+    liveLabel: "Ouvrir MyTypewriter",
+    repoUrl: "https://github.com/chiro-perfect/MyTypewriter"
   }
 };
 
@@ -62,7 +72,9 @@ const projectFiles = {
   "mindcolor": "mindcolor",
   "mindcolorr": "mindcolor",
   "pokebot": "pokebot",
-  "poke-bot": "pokebot"
+  "poke-bot": "pokebot",
+  "mytypewriter": "mytypewriter",
+  "my-typewriter": "mytypewriter"
 };
 const terminalCommands = [
   "help", "whoami", "neofetch", "ls -la projects/", "ls projects/",
@@ -166,7 +178,7 @@ async function runTerminalCommand(rawCommand) {
     ["help", "whoami", "neofetch", "ls -la projects/", "cat project_<nom>.md", "certs", "stage", "contact --whatsapp", "contact --mail", "clear"].forEach((item) => {
       addTerminalLine("terminal-result", `  ${item}`);
     });
-    addTerminalLine("terminal-result terminal-dim", "Projets : smartstorage, easystock, hib, streamflix, mindcolor, pokebot.");
+    addTerminalLine("terminal-result terminal-dim", "Projets : smartstorage, easystock, hib, streamflix, mindcolor, pokebot, mytypewriter.");
     return;
   }
   if (normalized === "whoami") {
