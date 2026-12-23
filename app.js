@@ -613,7 +613,7 @@ if (profileCode && !window.matchMedia("(prefers-reduced-motion: reduce)").matche
   window.setTimeout(typeProfile, 500);
 }
 
-const finePointer = window.matchMedia("(pointer: fine)");
+const finePointer = window.matchMedia("(any-pointer: fine)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 if (finePointer.matches && !reducedMotion.matches) {
   const cursorDot = document.createElement("span");
@@ -639,6 +639,7 @@ if (finePointer.matches && !reducedMotion.matches) {
   };
 
   document.addEventListener("pointermove", (event) => {
+    if (event.pointerType && event.pointerType !== "mouse" && event.pointerType !== "pen") return;
     mouseX = event.clientX;
     mouseY = event.clientY;
     document.body.classList.remove("cyber-cursor-hidden");
