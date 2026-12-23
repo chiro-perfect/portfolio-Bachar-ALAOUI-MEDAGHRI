@@ -1,6 +1,13 @@
 "use strict";
 
 const projectDetails = {
+  clacktype: {
+    type: "Application web · Éditeur de texte",
+    title: "ClackType",
+    problem: "Créer une expérience d’écriture moderne qui conserve le geste, les sensations visuelles et les retours sonores d’une machine à écrire.",
+    approach: "Application statique en HTML, CSS et JavaScript avec éditeur riche, rail mécanique, sons synthétisés par Web Audio, deux modes de déplacement, import PDF rééditable et exports documentaires.",
+    tags: ["HTML", "CSS", "JavaScript", "AudioContext", "PDF.js", "html2pdf"]
+  },
   hib: {
     type: "Application web · Gestion de restaurant",
     title: "HIB — Gestion de restaurant",
@@ -74,6 +81,8 @@ const projectDetails = {
 };
 
 const projectFiles = {
+  "clacktype": "clacktype",
+  "mytypewriter": "clacktype",
   "hib": "hib",
   "hib-restaurant": "hib",
   "velyvelo": "velyvelo",
@@ -195,7 +204,7 @@ async function runTerminalCommand(rawCommand) {
     ["help", "whoami", "neofetch", "ls -la projects/", "cat project_<nom>.md", "certs", "stage", "contact --whatsapp", "contact --mail", "clear"].forEach((item) => {
       addTerminalLine("terminal-result", `  ${item}`);
     });
-    addTerminalLine("terminal-result terminal-dim", "Projets : hib, velyvelo, infrastructure, bots, areej, metavision, streamflix, smartstorage, pokebot, mindcolor.");
+    addTerminalLine("terminal-result terminal-dim", "Projets : clacktype, hib, velyvelo, infrastructure, bots, areej, metavision, streamflix, smartstorage, pokebot, mindcolor.");
     return;
   }
   if (normalized === "whoami") {
